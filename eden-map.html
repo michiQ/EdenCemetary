@@ -82,7 +82,7 @@ html,body{margin:0;height:100%;font-family:'Instrument Sans',system-ui,sans-seri
 .card h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;margin:0 0 2px;font-size:19px;color:var(--ink);line-height:1.15}
 .card .dates{font-family:'Bricolage Grotesque',sans-serif;color:var(--mute);font-size:13px;font-style:italic;margin-bottom:8px}
 .card .plot{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--body);background:var(--cream);padding:5px 9px;margin:4px 0 8px;display:inline-block}
-.card img{width:100%;max-height:170px;object-fit:cover;object-position:top;margin:4px 0 9px;border:1px solid var(--line);display:block}
+.card img{width:100%;max-height:210px;object-fit:contain;object-position:center;background:#EDEBE4;margin:4px 0 9px;border:1px solid var(--line);display:block}
 .card .bio{font-size:13px;line-height:1.6;color:var(--body);margin:6px 0 0}
 .card .war{font-size:11.5px;color:var(--body);margin:7px 0 0;padding-left:10px;border-left:3px solid var(--gold)}
 .card .lk{margin-top:10px}
@@ -97,7 +97,7 @@ body.embed .sh,body.embed .sf{display:none}
   .popup .leaflet-popup-content{width:min(74vw,250px)!important;max-height:58vh;overflow-y:auto}
   .card{padding:13px 14px 12px}
   .card h2{font-size:17px}
-  .card img{max-height:120px}
+  .card img{max-height:150px}
 }
 </style>
 </head>
@@ -108,7 +108,6 @@ body.embed .sh,body.embed .sf{display:none}
 <div id="bar">
   <input id="q" type="search" placeholder="Search a name… e.g. William Still">
   <div class="dd"><button id="ddbtn" class="ddbtn" aria-haspopup="listbox" aria-expanded="false"><span class="sw" id="ddsw"></span><span id="ddlabel">All subjects</span><i>&#9662;</i></button><div id="ddpanel" class="ddpanel" hidden></div></div>
-  <div id="tg"><button id="bP" class="on">Map</button><button id="bS">Satellite</button></div>
   <span class="lbl">Rotate</span>
   <div class="rgrp">
     <button class="rbtn" id="rL" title="Rotate left">&#8634;</button>
@@ -133,27 +132,14 @@ map.setView([39.9195,-75.2755],16);
 const LEVEL=31; let _bearing=0;
 function setBearing(b){_bearing=Math.round(((b%360)+360)%360);map.setBearing(_bearing);const t=document.getElementById('rDeg');if(t)t.textContent=_bearing+'°';}
 
-const posit=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:22,maxNativeZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'});
-const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:22,maxNativeZoom:19,attribution:'Imagery © Esri'});
-let baseKey='map';
-function setBase(k){
-  baseKey=k; const el=document.getElementById('map');
-  document.getElementById('bP').classList.toggle('on',k==='map');
-  document.getElementById('bS').classList.toggle('on',k==='sat');
-  if(map.hasLayer(posit))map.removeLayer(posit); if(map.hasLayer(sat))map.removeLayer(sat);
-  if(k==='sat'){ el.classList.remove('darkbase'); sat.addTo(map); sat.bringToBack();
-    for(const s of secPolys) s.poly.setStyle(s.road?{color:'#EFC94C',opacity:.5}:{color:'#EFC94C',weight:1.6,opacity:.92,fillColor:'#EFC94C',fillOpacity:.05});
-  } else { el.classList.add('darkbase'); posit.addTo(map); posit.bringToBack();
-    for(const s of secPolys) s.poly.setStyle(s.road?{color:'#EFC94C',opacity:.45}:{color:'#EFC94C',weight:1.7,opacity:.95,fillColor:'#C9A227',fillOpacity:.1});
-  }
-}
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:22,maxNativeZoom:19,attribution:'Imagery © Esri'}).addTo(map);
 
 /* sections */
 const secPolys=[],secLabels=[];
 for(const f of SECTIONS){
   const allpts=[];
   for(const ring of f.rings){
-    const poly=L.polygon(ring,{color:'#EFC94C',weight:f.road?1:1.7,opacity:.9,fillColor:'#C9A227',fillOpacity:f.road?0:.1,dashArray:f.road?'3,4':null,interactive:false}).addTo(map);
+    const poly=L.polygon(ring,{color:'#EFC94C',weight:f.road?1:1.6,opacity:f.road?.5:.92,fillColor:'#EFC94C',fillOpacity:f.road?0:.05,dashArray:f.road?'3,4':null,interactive:false}).addTo(map);
     secPolys.push({poly,road:f.road}); for(const p of ring)allpts.push(p);
   }
   if(f.label){
@@ -227,8 +213,6 @@ function refresh(){
 }
 
 /* controls */
-document.getElementById('bP').onclick=()=>setBase('map');
-document.getElementById('bS').onclick=()=>setBase('sat');
 document.getElementById('rL').onclick=()=>setBearing(_bearing-15);
 document.getElementById('rR').onclick=()=>setBearing(_bearing+15);
 document.getElementById('rLevel').onclick=()=>setBearing(LEVEL);
@@ -241,7 +225,6 @@ map.addControl(new NA());
 L.control.scale({imperial:true,metric:false,position:'bottomright'}).addTo(map);
 
 /* init */
-setBase('map');
 setBearing(LEVEL);
 map.fitBounds(EDEN);
 /* focus a person if ?name= is passed by the host page */

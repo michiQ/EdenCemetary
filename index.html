@@ -113,7 +113,7 @@
         <div style="display:grid;grid-template-columns:{{ gCards }};gap:28px">
           <sc-for list="{{ homeNotables }}" as="n" hint-placeholder-count="3">
             <div onClick="{{ goNotables }}" style="cursor:pointer;background:#FFFFFF;border:1px solid #DDDAD0;display:flex;flex-direction:column" style-hover="border-color:{{ gold }}">
-              <div style="height:300px;background:{{ dark }};position:relative;overflow:hidden">
+              <div style="aspect-ratio:4/5;background:{{ dark }};position:relative;overflow:hidden">
                 <div role="img" aria-label="{{ n.name }}" style="width:100%;height:100%;background-color:{{ n.bg }};background-image:url('{{ n.img }}');background-size:{{ n.zoom }};background-position:{{ n.pos }};background-repeat:no-repeat;filter:sepia(0.15)"></div>
                 <span style="position:absolute;bottom:0;left:0;right:0;padding:14px 20px;font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:19px;color:#FCFAF2;background:linear-gradient(to top, rgba(20,18,14,0.75), rgba(20,18,14,0))">{{ n.era }}</span>
               </div>
