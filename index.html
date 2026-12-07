@@ -7,36 +7,63 @@
 </head>
 <body>
 <x-dc>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1A1A17"></rect><text x="50" y="62" font-family="Georgia,serif" font-size="44" fill="#C9A44C" text-anchor="middle">E</text></svg></template>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+<script type="module" src="https://js.arcgis.com/5.1/embeddable-components/"></script>
 <style>
-  html,body{margin:0;padding:0;background:#686858;}
+  html,body{margin:0;padding:0;background:#686858;overflow-x:hidden;}
   body{font-family:'Instrument Sans',sans-serif;}
   a{color:#A88A22;text-decoration:none;}
   a:hover{color:#D9A821;}
   *{box-sizing:border-box;}
+@media(max-width:640px){.sh-tagline{white-space:normal;font-size:9.5px;letter-spacing:.22em;line-height:1.5;max-width:22ch}}@media(max-width:400px){.sh-tagline{font-size:9px;letter-spacing:.18em}}
 </style>
 </helmet>
 
 <div style="min-height:100vh;background:#F5F4F0;color:#1B1712;font-family:'Instrument Sans',sans-serif">
 
   <!-- ============ HEADER (shared) ============ -->
-  <header style="background:{{ dark }};border-bottom:1px solid {{ dline }};position:sticky;top:0;z-index:50">
+  <header style="background:{{ headerBg }};border-bottom:1px solid {{ dline }};position:sticky;top:0;z-index:50">
     <div style="max-width:1280px;margin:0 auto;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;min-height:88px;gap:14px 32px;flex-wrap:wrap">
       <div onClick="{{ goHome }}" style="display:flex;flex-direction:column;cursor:pointer;line-height:1">
         <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(23px,4vw,30px);letter-spacing:0.04em;color:#F6F4EA">EDEN <span style="color:{{ gold }}">CEMETERY</span></span>
-        <span style="font-size:10.5px;letter-spacing:0.32em;color:{{ dsub }};margin-top:5px;text-transform:uppercase">Historic &middot; Est. 1902 &middot; Collingdale, PA</span>
+        <span class="sh-tagline" style="font-size:10.5px;letter-spacing:0.32em;color:{{ dsub }};margin-top:5px;text-transform:uppercase">Historic · Est. 1902 · Collingdale, PA</span>
       </div>
-      <nav style="display:flex;align-items:center;gap:12px clamp(14px,2.5vw,34px);flex-wrap:wrap">
-        <span onClick="{{ goHome }}" style="cursor:pointer;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navHomeC }}" style-hover="color:#EFC94C">Home</span>
-        <span onClick="{{ goHistory }}" style="cursor:pointer;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navHistoryC }}" style-hover="color:#EFC94C">History</span>
-        <span onClick="{{ goNotables }}" style="cursor:pointer;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navNotablesC }}" style-hover="color:#EFC94C">Notable Residents</span>
-        <span onClick="{{ goMap }}" style="cursor:pointer;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navMapC }}" style-hover="color:#EFC94C">Map &amp; Tours</span>
-        <span onClick="{{ goFriends }}" style="cursor:pointer;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navFriendsC }}" style-hover="color:#EFC94C">Friends of Eden</span>
-        <span onClick="{{ goMap }}" style="cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#33301F;background:{{ gold }};padding:12px 22px" style-hover="background:#EFC94C">Plan a Visit</span>
+      <nav style="display:{{ navDeskDisplay }};align-items:center;gap:12px clamp(14px,2.5vw,34px);flex-wrap:wrap">
+        <span onClick="{{ goHome }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navHomeC }}" style-hover="color:{{ goldHi }}">Home</span>
+        <span onClick="{{ goHistory }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navHistoryC }}" style-hover="color:{{ goldHi }}">History</span>
+        <span onClick="{{ goMission }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navMissionC }}" style-hover="color:{{ goldHi }}">Mission &amp; Staff</span>
+        <span onClick="{{ goNotables }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navNotablesC }}" style-hover="color:{{ goldHi }}">Notable Residents</span>
+        <span onClick="{{ goJubilee }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navJubileeC }}" style-hover="color:{{ goldHi }}">For Kids</span>
+        <span onClick="{{ goMap }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navMapC }}" style-hover="color:{{ goldHi }}">Map &amp; Tours</span>
+        <span onClick="{{ goWalks }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navWalksC }}" style-hover="color:{{ goldHi }}">Walks</span>
+        <span onClick="{{ goLots }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navLotsC }}" style-hover="color:{{ goldHi }}">Find a Lot</span>
+        <span onClick="{{ goServices }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navServicesC }}" style-hover="color:{{ goldHi }}">Cemetery Services</span>
+        <span onClick="{{ goFriends }}" style="display:{{ friendsDisplay }};cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navFriendsC }}" style-hover="color:{{ goldHi }}">Friends of Eden</span>
+        <span onClick="{{ goContact }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldText }};background:{{ gold }};padding:12px 22px;white-space:nowrap" style-hover="background:{{ goldHi }}">Contact Us</span>
       </nav>
+      <button type="button" onClick="{{ toggleMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuOpen }}" style="display:{{ navMobDisplay }};align-items:center;gap:10px;background:transparent;border:1px solid {{ dline }};color:#F6F4EA;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:12px 14px;cursor:pointer;min-height:44px" style-hover="border-color:{{ gold }};color:{{ gold }}">
+        <span style="display:flex;flex-direction:column;gap:4px;width:18px"><span style="height:2px;background:currentColor;display:block"></span><span style="height:2px;background:currentColor;display:block"></span><span style="height:2px;background:currentColor;display:block"></span></span>
+        <span>{{ menuText }}</span>
+      </button>
+    </div>
+    <nav style="display:{{ navPanelDisplay }};flex-direction:column;padding:6px clamp(16px,4vw,40px) 24px;background:{{ darker }};border-top:1px solid {{ dline }}">
+        <span onClick="{{ goHome }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navHomeC }}" style-hover="color:{{ goldHi }}">Home</span>
+        <span onClick="{{ goHistory }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navHistoryC }}" style-hover="color:{{ goldHi }}">History</span>
+        <span onClick="{{ goMission }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navMissionC }}" style-hover="color:{{ goldHi }}">Mission &amp; Staff</span>
+        <span onClick="{{ goNotables }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navNotablesC }}" style-hover="color:{{ goldHi }}">Notable Residents</span>
+        <span onClick="{{ goJubilee }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navJubileeC }}" style-hover="color:{{ goldHi }}">For Kids</span>
+        <span onClick="{{ goMap }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navMapC }}" style-hover="color:{{ goldHi }}">Map &amp; Tours</span>
+        <span onClick="{{ goWalks }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navWalksC }}" style-hover="color:{{ goldHi }}">Self-Guided Walks</span>
+        <span onClick="{{ goLots }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navLotsC }}" style-hover="color:{{ goldHi }}">Find a Lot</span>
+        <span onClick="{{ goServices }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navServicesC }}" style-hover="color:{{ goldHi }}">Cemetery Services</span>
+        <span onClick="{{ goFriends }}" style="display:{{ friendsMobDisplay }};cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navFriendsC }}" style-hover="color:{{ goldHi }}">Friends of Eden</span>
+        <span onClick="{{ goContact }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldText }};background:{{ gold }};padding:16px 22px;margin-top:10px;text-align:center" style-hover="background:{{ goldHi }}">Contact Us</span>
+    </nav>
+    <div style="display:none">
     </div>
   </header>
 
@@ -44,27 +71,21 @@
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
   <main data-screen-label="Home">
 
-    <!-- Video hero banner -->
+    <!-- Hero banner -->
     <section style="position:relative;min-height:clamp(420px,90vw,640px);display:flex;align-items:flex-end;overflow:hidden;background:{{ dark }}">
       <img src="assets/hero-aerial.png" alt="Aerial drone view of Eden Cemetery grounds" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-      <video src="assets/hero-video.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" onCanPlay="{{ heroVideoReady }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ heroVideoOpacity }};transition:opacity 0.9s"></video>
+      <video src="https://pub-868a2e756ea44cd3891475a39c5de8d4.r2.dev/Eden/Eden.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" poster="assets/hero-aerial.png" data-hero-video="1" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ heroVideoOpacity }};transition:opacity 1.2s ease"></video>
       <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(38,38,30,0.85) 0%, rgba(38,38,30,0.35) 45%, rgba(38,38,30,0.15) 100%)"></div>
-      <div style="position:absolute;top:24px;right:clamp(16px,3vw,44px);display:{{ droneNoteDisplay }};align-items:center;gap:14px">
-        <span style="font-family:monospace;font-size:11.5px;letter-spacing:0.08em;color:rgba(246,244,234,0.85);background:rgba(38,38,30,0.55);padding:8px 14px;backdrop-filter:blur(4px)">DRONE VIDEO PLAYS HERE &mdash; muted, looping</span>
-        <div style="width:56px;height:56px;border-radius:50%;border:2px solid rgba(246,244,234,0.9);display:flex;align-items:center;justify-content:center;background:rgba(38,38,30,0.35);cursor:pointer;backdrop-filter:blur(4px)" style-hover="background:rgba(201,162,39,0.8)">
-          <span style="width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:15px solid #F6F4EA;margin-left:4px"></span>
-        </div>
-      </div>
-      <div style="position:relative;max-width:1280px;margin:0 auto;width:100%;padding:0 clamp(20px,5vw,40px) 56px;display:flex;flex-direction:column;gap:24px">
-        <div style="display:flex;align-items:center;gap:14px">
-          <span style="width:36px;height:2px;background:{{ gold }}"></span>
-          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }};font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,0.4)">Sacred Black Space Since 1902</span>
+      <div style="position:relative;max-width:1280px;margin:0 auto;width:100%;padding:clamp(48px,12vw,96px) clamp(20px,5vw,40px) 56px;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span style="width:36px;height:2px;background:{{ gold }};flex:0 0 auto"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }};font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,0.4);text-wrap:balance">Sacred Black Space Since 1902</span>
         </div>
         <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,7.5vw,60px);line-height:1.06;margin:0;color:#FCFAF2;max-width:22ch;text-wrap:balance;text-shadow:0 2px 20px rgba(0,0,0,0.45)">Come sit with your ancestors.</h1>
-        <p style="font-size:17px;line-height:1.7;color:rgba(252,250,242,0.92);margin:0;max-width:64ch;text-shadow:0 1px 12px rgba(0,0,0,0.5)">What if you could sit in the same space as Marian Anderson, Frances Watkins Harper, and William Still? Eden Cemetery is time travel &mdash; the past in the present. It is where 93,000 stories of ordinary people who did extraordinary things are waiting to be heard. Eden won&rsquo;t let you forget.</p>
+        <p style="font-size:17px;line-height:1.7;color:rgba(252,250,242,0.92);margin:0;max-width:64ch;text-shadow:0 1px 12px rgba(0,0,0,0.5)">What if you could sit in the same space as Marian Anderson, Frances Watkins Harper, and William Still? Eden Cemetery is time travel — the past in the present. It is where 93,000 stories of ordinary people who did extraordinary things are waiting to be heard. Eden won’t let you forget.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px">
-          <span onClick="{{ goNotables }}" style="cursor:pointer;background:{{ gold }};color:#33301F;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px" style-hover="background:#EFC94C">Meet the Notables</span>
-          <span onClick="{{ goMap }}" style="cursor:pointer;border:1px solid rgba(252,250,242,0.7);color:#FCFAF2;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;background:rgba(38,38,30,0.25);backdrop-filter:blur(4px)" style-hover="border-color:#EFC94C;color:#EFC94C">Explore the Grounds Map</span>
+          <span onClick="{{ goNotables }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px" style-hover="background:{{ goldHi }}">Meet the Notables</span>
+          <span onClick="{{ goMap }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;border:1px solid rgba(252,250,242,0.7);color:#FCFAF2;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;background:rgba(38,38,30,0.25);backdrop-filter:blur(4px)" style-hover="border-color:{{ goldHi }};color:{{ goldHi }}">Explore the Grounds Map</span>
         </div>
       </div>
     </section>
@@ -72,10 +93,38 @@
     <!-- Stats band -->
     <section style="background:{{ darker }};border-top:1px solid {{ dline }};border-bottom:1px solid {{ dline }}">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,44px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gStats }};gap:clamp(24px,4vw,40px)">
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:600;color:{{ gold }}">1902</span><span style="font-size:13px;line-height:1.55;letter-spacing:0.04em;color:{{ dmute }}">Founded by Black Philadelphians &mdash; for you, by you</span></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:600;color:{{ gold }}">93,000</span><span style="font-size:13px;line-height:1.55;letter-spacing:0.04em;color:{{ dmute }}">Souls entrusted to Eden&rsquo;s care</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:600;color:{{ gold }}">1902</span><span style="font-size:13px;line-height:1.55;letter-spacing:0.04em;color:{{ dmute }}">Founded by Black Philadelphians — for you, by you</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:600;color:{{ gold }}">93,000</span><span style="font-size:13px;line-height:1.55;letter-spacing:0.04em;color:{{ dmute }}">Souls entrusted to Eden’s care</span></div>
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:600;color:{{ gold }}">53</span><span style="font-size:13px;line-height:1.55;letter-spacing:0.04em;color:{{ dmute }}">Acres of Black-owned, Black-controlled sacred ground</span></div>
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5.5vw,44px);font-weight:600;color:{{ gold }}">2</span><span style="font-size:13px;line-height:1.55;letter-spacing:0.04em;color:{{ dmute }}">National designations: Register of Historic Places &amp; Underground Railroad Network to Freedom</span></div>
+      </div>
+    </section>
+
+    <!-- Notables preview -->
+    <section style="background:#EBE9E2;border-top:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:52px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Notable Residents</span>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.1">From the ordinary to the extraordinary.</h2>
+          </div>
+          <span onClick="{{ goMap }}" style="cursor:pointer;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldInk }};border-bottom:2px solid {{ gold }};padding-bottom:6px;white-space:nowrap" style-hover="color:{{ gold }}">All Notable Residents →</span>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:28px">
+          <sc-for list="{{ homeNotables }}" as="n" hint-placeholder-count="3">
+            <div onClick="{{ goNotables }}" style="cursor:pointer;background:#FFFFFF;border:1px solid #DDDAD0;display:flex;flex-direction:column" style-hover="border-color:{{ gold }}">
+              <div style="height:300px;background:{{ dark }};position:relative;overflow:hidden">
+                <div role="img" aria-label="{{ n.name }}" style="width:100%;height:100%;background-color:{{ n.bg }};background-image:url('{{ n.img }}');background-size:{{ n.zoom }};background-position:{{ n.pos }};background-repeat:no-repeat;filter:sepia(0.15)"></div>
+                <span style="position:absolute;bottom:0;left:0;right:0;padding:14px 20px;font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:19px;color:#FCFAF2;background:linear-gradient(to top, rgba(20,18,14,0.75), rgba(20,18,14,0))">{{ n.era }}</span>
+              </div>
+              <div style="padding:26px 26px 30px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ goldInk }}">{{ n.tag }}</span>
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(22px,4vw,28px);line-height:1.1">{{ n.name }}</span>
+                <span style="font-size:14.5px;line-height:1.65;color:#6E6759">{{ n.blurb }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
       </div>
     </section>
 
@@ -87,48 +136,31 @@
           <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(20,18,14,0.88) 0%, rgba(20,18,14,0.45) 55%, rgba(20,18,14,0.2) 100%)"></div>
           <div style="position:relative;display:flex;flex-direction:column;gap:16px;padding:36px 34px 38px">
             <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Why Eden Matters</span>
-            <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-weight:500;font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0;text-wrap:balance;color:#FCFAF2;text-shadow:0 2px 16px rgba(0,0,0,0.5)">&ldquo;You cannot do Black Philly history without Eden Cemetery.&rdquo;</p>
-            <span style="font-size:13px;letter-spacing:0.1em;color:rgba(252,250,242,0.75);text-transform:uppercase">&mdash; Community workshop, 2026</span>
+            <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-weight:500;font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0;text-wrap:balance;color:#FCFAF2;text-shadow:0 2px 16px rgba(0,0,0,0.5)">“You cannot do Black Philly history without Eden Cemetery.”</p>
+            <span style="font-size:13px;letter-spacing:0.1em;color:rgba(252,250,242,0.75);text-transform:uppercase">— Community workshop, 2026</span>
             <div style="height:1px;background:rgba(252,250,242,0.25)"></div>
             <span style="font-size:13px;line-height:1.7;color:rgba(252,250,242,0.9)">Listed on the <strong style="color:{{ gold }}">National Register of Historic Places</strong> and a National Underground Railroad Network to Freedom site.</span>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:24px;font-size:17px;line-height:1.8;color:#4A4438">
-          <p style="margin:0">Philadelphia was the civic laboratory of Black America &mdash; the city where Black people invented how to protest, how to claim rights, how to build institutions that could sustain a community under conditions of profound oppression. The people who did that are buried at Eden.</p>
-          <p style="margin:0">When Lebanon and Olive Cemeteries &mdash; home to Philadelphia&rsquo;s Black citizens &mdash; were forced to close, Eden absorbed them all. It now holds the abolitionists who operated the Underground Railroad in plain sight, the ministers who built the first Black churches, the poets who told America it could not be free while it held people in chains, the architects who designed the buildings of elite American institutions, and the musicians who carried the sorrow and joy of a people to the world&rsquo;s great stages.</p>
-          <p style="margin:0">When you walk Eden&rsquo;s 53 acres, you are not visiting a cemetery. You are time traveling through the foundation of Black American identity.</p>
+          <p style="margin:0">Philadelphia was the civic laboratory of Black America — the city where Black people invented how to protest, how to claim rights, how to build institutions that could sustain a community under conditions of profound oppression. The people who did that are buried at Eden.</p>
+          <p style="margin:0">When Lebanon and Olive Cemeteries — home to Philadelphia’s Black citizens — were forced to close, Eden absorbed them all. It now holds the abolitionists who operated the Underground Railroad in plain sight, the ministers who built the first Black churches, the poets who told America it could not be free while it held people in chains, the architects who designed the buildings of elite American institutions, and the musicians who carried the sorrow and joy of a people to the world’s great stages.</p>
+          <p style="margin:0">When you walk Eden’s 53 acres, you are not visiting a cemetery. You are time traveling through the foundation of Black American identity.</p>
           <div style="display:flex;gap:28px;margin-top:8px;flex-wrap:wrap">
-            <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#8A6D12;border-bottom:1px solid {{ gold }};padding-bottom:4px">History ignored is history repeated.</span>
-            <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#8A6D12;border-bottom:1px solid {{ gold }};padding-bottom:4px">Stories = History. Past = Now.</span>
+            <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:{{ goldInk }};border-bottom:1px solid {{ gold }};padding-bottom:4px">History ignored is history repeated.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Notables preview -->
-    <section style="background:#EBE9E2;border-top:1px solid #DDDAD0">
-      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px)">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:52px">
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#8A6D12">Notable Residents</span>
-            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.1">From the ordinary to the extraordinary.</h2>
-          </div>
-          <span onClick="{{ goNotables }}" style="cursor:pointer;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#8A6D12;border-bottom:2px solid {{ gold }};padding-bottom:6px;white-space:nowrap" style-hover="color:#D9A821">All Notable Residents &rarr;</span>
-        </div>
-        <div style="display:grid;grid-template-columns:{{ gCards }};gap:28px">
-          <sc-for list="{{ homeNotables }}" as="n" hint-placeholder-count="3">
-            <div onClick="{{ goNotables }}" style="cursor:pointer;background:#FFFFFF;border:1px solid #DDDAD0;display:flex;flex-direction:column" style-hover="border-color:#D9A821">
-              <div style="height:300px;background:{{ dark }};position:relative;overflow:hidden">
-                <div role="img" aria-label="{{ n.name }}" style="width:100%;height:100%;background-image:url('{{ n.img }}');background-size:cover;background-position:top center;filter:sepia(0.15)"></div>
-                <span style="position:absolute;bottom:0;left:0;right:0;padding:14px 20px;font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:19px;color:#FCFAF2;background:linear-gradient(to top, rgba(20,18,14,0.75), rgba(20,18,14,0))">{{ n.era }}</span>
-              </div>
-              <div style="padding:26px 26px 30px;display:flex;flex-direction:column;gap:10px">
-                <span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8A6D12">{{ n.tag }}</span>
-                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(22px,4vw,28px);line-height:1.1">{{ n.name }}</span>
-                <span style="font-size:14.5px;line-height:1.65;color:#6E6759">{{ n.blurb }}</span>
-              </div>
-            </div>
-          </sc-for>
+    <!-- Designations -->
+    <section style="background:#FFFFFF;border-top:1px solid #DDDAD0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(32px,5vw,52px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:24px;align-items:center">
+        <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }};text-align:center">Recognized &amp; preserved</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);width:100%">
+          <a href="https://www.nps.gov/subjects/nationalregister/index.htm" style="display:flex;align-items:center;justify-content:center;flex:0 1 300px;max-width:100%;text-decoration:none"><img src="assets/logo-national-register.png" alt="National Register of Historic Places" style="width:100%;max-height:120px;object-fit:contain;display:block"></a>
+          <a href="https://www.nps.gov/subjects/undergroundrailroad/index.htm" style="display:flex;align-items:center;justify-content:center;flex:0 1 340px;max-width:100%;text-decoration:none"><img src="assets/logo-network-to-freedom.png" alt="National Underground Railroad Network to Freedom" style="width:100%;max-height:120px;object-fit:contain;display:block"></a>
+          <a href="https://pahallowedgrounds.org" style="display:flex;align-items:center;justify-content:center;flex:0 1 340px;max-width:100%;text-decoration:none"><img src="assets/logo-pa-hallowed-grounds.png" alt="Pennsylvania Hallowed Grounds — Preserving Pennsylvania's African American Historic Cemeteries" style="width:100%;max-height:120px;object-fit:contain;display:block"></a>
         </div>
       </div>
     </section>
@@ -138,15 +170,15 @@
       <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:center">
         <div style="display:flex;flex-direction:column;gap:20px">
           <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Plan Your Visit</span>
-          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.12">Our gates are open daily, 8:00am&ndash;4:30pm.</h2>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.12">Our gates are open daily, 8:00am–4:30pm.</h2>
           <p style="font-size:16px;line-height:1.75;color:{{ dmute }};margin:0">Walk the grounds on a self-guided tour, join a docent-led walk, or use our interactive map to find the resting places of the people who built Black America.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:{{ dline }};border:1px solid {{ dline }};margin-top:8px">
             <div style="background:{{ darker }};padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ dsub }}">Address</span><span style="font-size:15px;line-height:1.6">1434 Springfield Road<br>Collingdale, PA 19023</span></div>
-            <div style="background:{{ darker }};padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ dsub }}">Office</span><span style="font-size:15px;line-height:1.6">610&#8209;583&#8209;8737<br>Mon&ndash;Fri, 9:00&ndash;4:00</span></div>
-            <div style="background:{{ darker }};padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ dsub }}">Grounds</span><span style="font-size:15px;line-height:1.6">Open every day<br>8:00am &ndash; 4:30pm</span></div>
+            <div style="background:{{ darker }};padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ dsub }}">Office</span><span style="font-size:15px;line-height:1.6">610‑583‑8737<br>Mon–Fri, 9:00–4:00</span></div>
+            <div style="background:{{ darker }};padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ dsub }}">Grounds</span><span style="font-size:15px;line-height:1.6">Open every day<br>8:00am – 4:30pm</span></div>
             <div style="background:{{ darker }};padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ dsub }}">Tours</span><span style="font-size:15px;line-height:1.6">Group &amp; school tours<br>by appointment</span></div>
           </div>
-          <span onClick="{{ goMap }}" style="cursor:pointer;align-self:flex-start;background:{{ gold }};color:#33301F;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:15px 28px;margin-top:4px" style-hover="background:#EFC94C">Open the Map</span>
+          <span onClick="{{ goMap }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;align-self:flex-start;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:15px 28px;margin-top:4px" style-hover="background:{{ goldHi }}">Open the Map</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="border:1px solid {{ dline }};padding:12px;background:{{ darker }}">
@@ -157,17 +189,41 @@
       </div>
     </section>
 
+    <!-- Reach us -->
+    <section style="background:#EBE9E2;border-top:1px solid #DDDAD0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,72px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(28px,5vw,64px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Burials · Memorials · Research</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(26px,5vw,40px);margin:0;line-height:1.12">Speak with someone at Eden.</h2>
+          <p style="font-size:16px;line-height:1.75;color:#4A4438;margin:0;max-width:52ch">Burial options, headstones and monuments, pre‑need arrangements, and family research requests are all handled by the cemetery office. Call or email — a person answers.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <a href="tel:+16105838737" style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;background:#FFFFFF;border:1px solid #DDDAD0;padding:22px 26px;text-decoration:none;color:#1B1712" style-hover="border-color:{{ goldInk }}">
+            <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ goldInk }}">Call the office</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,26px)">610‑583‑8737</span>
+          </a>
+          <a href="mailto:info@edencemetery.org" style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;background:#FFFFFF;border:1px solid #DDDAD0;padding:22px 26px;text-decoration:none;color:#1B1712" style-hover="border-color:{{ goldInk }}">
+            <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ goldInk }}">Email us</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(16px,2.8vw,22px);word-break:break-all">info@edencemetery.org</span>
+          </a>
+          <span style="font-size:12.5px;line-height:1.7;color:#6E6759">Office hours Monday–Friday, 10:00 a.m.–3:00 p.m. · Grounds open daily, 8:30 a.m.–4:30 p.m.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Friends callout -->
+    <sc-if value="{{ showFriends }}" hint-placeholder-val="{{ false }}">
     <section style="background:{{ gold }}">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,72px) clamp(20px,5vw,40px);display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap">
         <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
-          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#33301F;opacity:0.7">Friends of Eden</span>
-          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,40px);margin:0;line-height:1.15;color:#33301F">Black spaces need support now more than ever.</h2>
-          <p style="font-size:16px;line-height:1.65;color:#33301F;opacity:0.85;margin:0">Eden is how we transport the past to our future. Join the Friends of Eden and help preserve 124 years of refusing to let Black history be buried twice.</p>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldText }};opacity:0.7">Friends of Eden</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,40px);margin:0;line-height:1.15;color:{{ goldText }}">Black spaces need support now more than ever.</h2>
+          <p style="font-size:16px;line-height:1.65;color:{{ goldText }};opacity:0.85;margin:0">Eden is how we transport the past to our future. Join the Friends of Eden and help preserve 124 years of refusing to let Black history be buried twice.</p>
         </div>
-        <span onClick="{{ goFriends }}" style="cursor:pointer;background:{{ dark }};color:#F6F4EA;font-weight:600;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;padding:18px 34px;white-space:nowrap" style-hover="color:#EFC94C">Become a Friend</span>
+        <span onClick="{{ goFriends }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:{{ dark }};color:#F6F4EA;font-weight:600;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;padding:18px 34px;white-space:nowrap" style-hover="color:{{ goldHi }}">Become a Friend</span>
       </div>
     </section>
+    </sc-if>
 
   </main>
   </sc-if>
@@ -181,32 +237,24 @@
         <div style="display:flex;flex-direction:column;gap:24px">
           <div style="display:flex;align-items:center;gap:14px">
             <span style="width:36px;height:1px;background:{{ gold }}"></span>
-            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Our Story &middot; Beginnings</span>
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Our Story · Beginnings</span>
           </div>
-          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(32px,7vw,54px);margin:0;line-height:1.08;text-wrap:balance">Founded so that death would not be another site of dispossession.</h1>
-          <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:64ch">The creation of the Eden Cemetery Company was a collaborative act of African American agency: a sanctuary where Black Philadelphians could be buried with dignity and respect, founded by Jacob C. White Sr. and managed by his son, Jacob C. White Jr., at the height of Jim Crow &mdash; six years after Plessy v. Ferguson &mdash; in answer to a burial crisis created by segregation, urban expansion, condemnation, and the closure of the community&rsquo;s earlier burial grounds.</p>
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(32px,7vw,54px);margin:0;line-height:1.08;text-wrap:balance">Lebanon. Olive. Eden holds them all.</h1>
+          <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:64ch">The creation of the Eden Cemetery Company was a collaborative act of African American agency: a sanctuary where Black Philadelphians could be buried with dignity and respect. Eden holds Lebanon Cemetery,&nbsp; founded by Jacob C. White Sr. and managed by his son, Jacob C. White Jr..&nbsp; Eden holds Olive Cemetery, founded by Rev. Stephen Smith.&nbsp; Eden also holds remains from the African Episcopal Church of St. Thomas, First African Baptist, Monumental Baptist, the Home for the Colored Aged and Infirm and the Association for the Care of Colored Orphans.&nbsp; &nbsp;And many more&nbsp;</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="border:1px solid {{ dline }};background:{{ darker }};padding:12px">
-            <img src="assets/jacob-c-white-sr.jpeg" alt="Engraved portrait of Jacob C. White Sr., founder of Eden Cemetery" style="width:100%;height:380px;object-fit:cover;object-position:top;display:block">
-          </div>
-          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:{{ dsub }};text-align:right">Jacob C. White Sr. &middot; Founder</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Timeline -->
-    <section style="background:#F5F4F0;border-bottom:1px solid #DDDAD0">
-      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px)">
-        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0 0 56px;line-height:1.1">Over 200 years in the making</h2>
-        <div style="display:grid;grid-template-columns:{{ gCards }};gap:40px 32px">
-          <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="6">
-            <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid {{ gold }};padding-top:20px">
-              <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:#8A6D12">{{ t.year }}</span>
-              <span style="font-size:15px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#1B1712">{{ t.title }}</span>
-              <span style="font-size:14.5px;line-height:1.7;color:#6E6759">{{ t.text }}</span>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="border:1px solid {{ dline }};background:{{ darker }};padding:12px">
+              <img src="assets/jacob-c-white-sr.jpeg" alt="Engraved portrait of Jacob C. White Sr., founder of Lebanon Cemetery" style="width:100%;aspect-ratio:4/5;max-height:460px;object-fit:cover;object-position:center top;display:block">
             </div>
-          </sc-for>
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:{{ dsub }};line-height:1.5">Jacob C. White Sr. · Founder, Lebanon Cemetery</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="border:1px solid {{ dline }};background:{{ darker }};padding:12px">
+              <img src="assets/stephen-smith.png" alt="Portrait of Rev. Stephen Smith, founder of Olive Cemetery" style="width:100%;aspect-ratio:4/5;max-height:460px;object-fit:cover;object-position:center top;display:block;filter:sepia(0.2)">
+            </div>
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:{{ dsub }};line-height:1.5">Rev. Stephen Smith · Founder, Olive Cemetery</span>
+          </div>
         </div>
       </div>
     </section>
@@ -218,15 +266,127 @@
           <div style="border:1px solid #DDDAD0;background:#FFFFFF;padding:12px">
             <img src="assets/lebanon-chapel.png" alt="Lithograph of the Chapel of the Lebanon Cemetery" style="width:100%;height:420px;object-fit:cover;display:block">
           </div>
-          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759">Chapel of the Lebanon Cemetery &middot; lithograph</span>
+          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759;line-height:1.5">Chapel of the Lebanon Cemetery · Lithograph courtesy Historical Society of Pennsylvania</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:18px">
-          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8A6D12">The Collection Cemetery</span>
-          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">Lebanon. Olive. Eden held them all.</h2>
-          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">The great Black burial grounds of Philadelphia &mdash; home to some of the most important Black Americans in history &mdash; were forced to close. Other cemeteries were not forced to move. Only theirs. Even in death, the mistreatment continued.</p>
-          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">But Eden held them. Their residents were reinterred on Eden&rsquo;s grounds, where the cemetery&rsquo;s sections became declarations of pride &mdash; like the John Brown section, the chosen resting place of United States Colored Troops and of Frances Ellen Watkins Harper, who counted Brown a friend and hero.</p>
-          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:#8A6D12;margin:0">What looks like a cemetery is actually an act of resistance &mdash; 124 years of refusing to let Black history be buried twice.</p>
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">The Collection Cemetery</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1;text-wrap:balance">Founded so that death would not be another site of dispossession.</h2>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">The great Black burial grounds of Philadelphia — home to some of the most important Black Americans in history — were forced to close. Other cemeteries were not forced to move.&nbsp;</p>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">But Eden took them all in. Their residents were reinterred on Eden’s grounds, where the cemetery’s sections became declarations of pride — with sections named for important historical figures like David Bustill Bowser, Harriet Tubman, and Octavius Catto.&nbsp;&nbsp;</p>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:{{ goldInk }};margin:0">What looks like a cemetery is actually an act of resistance — 124 years of refusing to let Black history be buried twice.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Founders -->
+    <section style="background:{{ dark }};color:#F6F4EA;border-bottom:1px solid {{ dline }}">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:70ch">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="width:36px;height:1px;background:{{ gold }}"></span>
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">The Founders</span>
+          </div>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">The Eden Cemetery Company</h2>
+          <p style="font-size:16.5px;line-height:1.8;color:{{ dmute }};margin:0">Eden was founded and incorporated by a company of Philadelphians who put their names, their money, and their standing behind a burial ground the city had made impossible. John C. Asbury served as its first president.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gFounders }};gap:1px;background:{{ dline }};border:1px solid {{ dline }}">
+          <sc-for list="{{ founders }}" as="f" hint-placeholder-count="5">
+            <div style="background:{{ darker }};padding:28px 26px;display:flex;flex-direction:column;gap:8px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;line-height:1.2;color:#F6F4EA">{{ f.name }}</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:15px;color:{{ gold }}">{{ f.years }}</span>
+              <span style="display:{{ f.roleDisplay }};font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:{{ dsub }};margin-top:2px">{{ f.role }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section style="background:#F5F4F0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px)">
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0 0 56px;line-height:1.1">Over 200 years in the making</h2>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:40px 32px">
+          <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid {{ gold }};padding-top:20px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:{{ goldInk }}">{{ t.year }}</span>
+              <span style="font-size:15px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#1B1712">{{ t.title }}</span>
+              <span style="font-size:14.5px;line-height:1.7;color:#6E6759">{{ t.text }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- August 1902 -->
+    <section style="background:{{ dark }};color:#F6F4EA;border-bottom:1px solid {{ dline }}">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(32px,5vw,56px)">
+        <div style="display:flex;flex-direction:column;gap:18px;max-width:76ch">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="width:36px;height:1px;background:{{ gold }}"></span>
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">August 1902</span>
+          </div>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,46px);margin:0;line-height:1.1;text-wrap:balance">They bought the land. Then the borough blocked the gate.</h2>
+          <p style="font-size:16.5px;line-height:1.8;color:{{ dmute }};margin:0">Eden opened on fifty‑three acres of the old Bartram farm in suburban Delaware County — land purchased because Philadelphia had made new African American cemeteries within city limits effectively impossible. The charter was granted on July 26, 1902. Three days before that, Collingdale’s town council had quietly passed an ordinance prohibiting any cemetery inside the borough.</p>
+          <p style="font-size:16.5px;line-height:1.8;color:{{ dmute }};margin:0">On August 12, a funeral procession arrived and was met at the entrance by a watchman posted by borough officials. The mourners waited. The hearse waited. Authorities delayed the burial for a day and a half while lawyers argued. A compromise was reached on August 14, and Eden held its first burial — under protest.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gStats }};gap:1px;background:{{ dline }};border:1px solid {{ dline }}">
+          <sc-for list="{{ foundingFacts }}" as="f" hint-placeholder-count="4">
+            <div style="background:{{ darker }};padding:30px 28px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,4vw,32px);color:{{ gold }};line-height:1">{{ f.stat }}</span>
+              <span style="font-size:13.5px;line-height:1.65;color:{{ dmute }}">{{ f.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- First burial -->
+    <section style="background:#F5F4F0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="border:1px solid #DDDAD0;background:#FFFFFF;padding:12px">
+            <img src="assets/celestine-cromwell-grave.jpeg" alt="The Cromwell family headstone at Eden Cemetery, marking Celestine Cromwell's grave" style="width:100%;height:420px;object-fit:cover;object-position:center;display:block">
+          </div>
+          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759">Celestine Cromwell · 1854–1902 · Eden’s first burial</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Our Story · The First Burial</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">The first person laid to rest at Eden</h2>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">Celestine Moseley Cromwell died on August 8, 1902, aged 49. Her husband, Willis H. Cromwell, sat on the twenty‑nine‑member advisory board of the Eden Cemetery Company, which had received its charter that June. The board decided that Mrs. Cromwell would be Eden’s first burial.</p>
+          <div style="border-left:2px solid {{ gold }};padding:18px 0 18px 24px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding-right:24px;border:1px solid #DDDAD0;border-left:3px solid {{ gold }}">
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:{{ goldInk }}">Philadelphia Inquirer · Sunday, August 10, 1902</span>
+            <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;line-height:1.6;color:#1B1712;margin:0">CROMWELL — On August 8, 1902, Celestine Moseley, wife of Willis H. Cromwell, aged 49 years. Funeral from her late residence, 819 South Seventeenth street, on Tuesday morning, at 10 o’clock. Interment at Eden Cemetery.</p>
+          </div>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">Her body lay in the stable shed of Mt. Zion Cemetery for thirty‑six hours while attorneys fought over whether she could be buried at all. When the compromise came, the lawyers themselves served as pallbearers and filled in the grave. Litigation continued through December 1902. Eden’s second burial did not take place until December 12.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Press record -->
+    <section style="background:#EBE9E2;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:70ch">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">The Press Record</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">What the newspapers printed</h2>
+          <p style="font-size:16px;line-height:1.75;color:#4A4438;margin:0">Transcribed from the <em>Delaware County Daily Times</em>, Chester, Pennsylvania. These headlines are reproduced as they were published. The language is the language of 1902, and it is part of the record Eden exists to preserve.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1px;background:#DDDAD0;border:1px solid #DDDAD0;max-width:92ch">
+          <sc-for list="{{ pressRecord }}" as="pr" hint-placeholder-count="6">
+            <div style="background:#FFFFFF;padding:clamp(26px,4vw,36px) clamp(24px,3.5vw,38px);display:flex;flex-direction:column;gap:14px">
+              <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:{{ goldInk }}">{{ pr.date }}</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,26px);line-height:1.2;color:#1B1712;text-transform:uppercase;letter-spacing:0.01em">{{ pr.head }}</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:17px;line-height:1.4;color:#6E6759">{{ pr.sub }}</span>
+              <span style="display:{{ pr.warnDisplay }};align-self:flex-start;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A2B12;border:1px solid #C9A08F;background:#FBF2EF;padding:8px 12px;line-height:1.5">Contains a racial slur, reproduced as printed</span>
+              <div style="display:{{ pr.bodyDisplay }};flex-direction:column;gap:14px;border-left:2px solid #E3E0D6;padding-left:22px">
+                <sc-for list="{{ pr.paras }}" as="para" hint-placeholder-count="3">
+                  <p style="font-size:15.5px;line-height:1.85;color:#4A4438;margin:0">{{ para }}</p>
+                </sc-for>
+              </div>
+              <span onClick="{{ pr.toggle }}" style="align-self:flex-start;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ goldInk }};border-bottom:1px solid {{ goldInk }};padding-bottom:3px" style-hover="color:#5F4A08;border-color:#5F4A08">{{ pr.toggleLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6E6759">Transcriptions courtesy of the Eden Cemetery Company archives</span>
       </div>
     </section>
 
@@ -239,8 +399,8 @@
             <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,4.5vw,32px);font-weight:600;line-height:1.25;color:#F6F4EA;margin:0">The lives at Eden span from 1721 to the present. Walk among them.</p>
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap">
-            <span onClick="{{ goNotables }}" style="cursor:pointer;background:{{ gold }};color:#33301F;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px" style-hover="background:#EFC94C">Notable Residents</span>
-            <span onClick="{{ goMap }}" style="cursor:pointer;border:1px solid {{ dline }};color:#F6F4EA;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px" style-hover="border-color:#EFC94C;color:#EFC94C">Grounds Map</span>
+            <span onClick="{{ goNotables }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px" style-hover="background:{{ goldHi }}">Notable Residents</span>
+            <span onClick="{{ goMap }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;border:1px solid {{ dline }};color:#F6F4EA;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px" style-hover="border-color:{{ goldHi }};color:{{ goldHi }}">Grounds Map</span>
           </div>
         </div>
       </div>
@@ -260,12 +420,8 @@
           <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">From the Ordinary to the Extraordinary</span>
         </div>
         <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Notable Residents</h1>
-        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Visitors come to Eden every year searching for the final resting places of the people who built Black America &mdash; abolitionists, ministers, physicians, poets, architects, and musicians. Ninety-three thousand stories are waiting to be heard. These are a few of them.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
-          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
-            <span style="font-size:12.5px;letter-spacing:0.08em;font-weight:500;color:#EDEBDD;border:1px solid {{ dline }};padding:9px 18px;cursor:pointer" style-hover="border-color:#EFC94C;color:#EFC94C">{{ c }}</span>
-          </sc-for>
-        </div>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Visitors come to Eden every year searching for the final resting places of the people who built Black America — abolitionists, ministers, physicians, poets, architects, and musicians. Ninety-three thousand stories are waiting to be heard. These are a few of them.</p>
+        <span onClick="{{ goMap }}" style="align-self:flex-start;margin-top:8px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldHi }};border-bottom:1px solid {{ goldHi }};padding-bottom:4px" style-hover="color:#F6F4EA;border-color:#F6F4EA">See Them On the Map →</span>
       </div>
     </section>
 
@@ -274,20 +430,20 @@
       <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:center">
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="height:460px;border:1px solid #DDDAD0;background:#FFFFFF;padding:12px">
-            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="anderson-grave" shape="rect" placeholder="Marian Anderson grave photo" hint-size="100%,434px"></x-import>
+            <img src="assets/marian-anderson-grave.jpeg" alt="The Anderson–DePreist family headstone at Eden Cemetery, marking Marian Anderson's grave" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block">
           </div>
-          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759">Her grave at Eden &middot; Section &amp; lot on the grounds map</span>
+          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759">Her grave at Eden · Section &amp; lot on the grounds map</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:18px">
-          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8A6D12">Musicians &amp; Performers</span>
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Musicians &amp; Performers</span>
           <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(32px,6.5vw,52px);margin:0;line-height:1.05">Marian Anderson</h2>
           <div style="display:flex;align-items:center;gap:16px">
             <img src="assets/marian-anderson.jpg" alt="Portrait of Marian Anderson" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid {{ gold }};flex:none">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:22px;color:#6E6759">1897 &ndash; 1993</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:22px;color:#6E6759">1897 – 1993</span>
           </div>
-          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">One of the greatest voices of the twentieth century. When the Daughters of the American Revolution barred her from Constitution Hall in 1939, she sang instead from the steps of the Lincoln Memorial before 75,000 people &mdash; a moment that became a landmark of the civil rights movement. In 1955 she became the first African American to perform with the Metropolitan Opera.</p>
-          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:#8A6D12;margin:0">She carried the sorrow and joy of a people to the world&rsquo;s great stages. She rests at Eden.</p>
-          <span onClick="{{ goMap }}" style="cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#8A6D12;border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#D9A821">Find her on the map &rarr;</span>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">One of the greatest voices of the twentieth century. When the Daughters of the American Revolution barred her from Constitution Hall in 1939, she sang instead from the steps of the Lincoln Memorial before 75,000 people — a moment that became a landmark of the civil rights movement. In 1955 she became the first African American to perform with the Metropolitan Opera.</p>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:{{ goldInk }};margin:0">She carried the sorrow and joy of a people to the world’s great stages. She rests at Eden.</p>
+          <span onClick="{{ goMap }}" style="cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldInk }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:{{ gold }}">Find her on the map →</span>
         </div>
       </div>
     </section>
@@ -296,21 +452,21 @@
     <section style="background:#EBE9E2;border-bottom:1px solid #DDDAD0">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:center">
         <div style="display:flex;flex-direction:column;gap:18px;order:1">
-          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8A6D12">Civic Leaders &middot; The Forgotten Hero</span>
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Civic Leaders · The Forgotten Hero</span>
           <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(32px,6.5vw,52px);margin:0;line-height:1.05">Octavius V. Catto</h2>
           <div style="display:flex;align-items:center;gap:16px">
             <img src="assets/octavius-catto.jpg" alt="Portrait of Octavius Catto" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid {{ gold }};flex:none">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:22px;color:#6E6759">1839 &ndash; 1871</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:22px;color:#6E6759">1839 – 1871</span>
           </div>
-          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">Scholar, educator, and the dominant civil rights leader of his generation. Catto led efforts to register thousands of African Americans to vote, desegregated Philadelphia&rsquo;s streetcars, and served as a major in the Pennsylvania National Guard. He was assassinated on Election Day, October 10, 1871, in front of a polling place on South Street &mdash; a martyr for the ballot, a century before Selma.</p>
-          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:#8A6D12;margin:0">Reinterred from Lebanon Cemetery &mdash; Eden held him. Eden holds him still.</p>
-          <span onClick="{{ goMap }}" style="cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#8A6D12;border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#D9A821">Find him on the map &rarr;</span>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">Scholar, educator, and the dominant civil rights leader of his generation. Catto led efforts to register thousands of African Americans to vote, desegregated Philadelphia’s streetcars, and served as a major in the Pennsylvania National Guard. He was assassinated on Election Day, October 10, 1871, in front of a polling place on South Street — a martyr for the ballot, a century before Selma.</p>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:{{ goldInk }};margin:0">Reinterred from Lebanon Cemetery — Eden held him. Eden holds him still.</p>
+          <span onClick="{{ goMap }}" style="cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldInk }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:{{ gold }}">Find him on the map →</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;order:2">
           <div style="height:460px;border:1px solid #DDDAD0;background:#FFFFFF;padding:12px">
             <img src="assets/catto-grave.jpg" alt="Octavius Catto headstone at Eden Cemetery" style="width:100%;height:100%;object-fit:cover;display:block">
           </div>
-          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759">His monument at Eden &middot; Lebanon Section, Lot 124</span>
+          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759">His monument at Eden · Lebanon Section, Lot 124</span>
         </div>
       </div>
     </section>
@@ -318,29 +474,173 @@
     <!-- Grid of more notables -->
     <section style="background:#F5F4F0">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px)">
-        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,40px);margin:0 0 48px;line-height:1.1">More voices of the founding generation</h2>
+        <div style="display:flex;flex-direction:column;gap:10px;margin:0 0 32px">
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,40px);margin:0;line-height:1.1">Eden Notables</h2>
+          <p style="font-size:16px;line-height:1.7;color:#6E6759;margin:0;max-width:64ch">Every person and family on Eden’s guided tour route, with their section and lot. Filter by the work they did, or search by name.</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+          <sc-for list="{{ ndCats }}" as="c" hint-placeholder-count="8">
+            <span onClick="{{ c.pick }}" style="cursor:pointer;font-size:12.5px;letter-spacing:0.04em;padding:9px 16px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};user-select:none;white-space:nowrap">{{ c.label }}</span>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid #DDDAD0">
+          <input type="text" value="{{ ndQuery }}" onChange="{{ setNdQuery }}" placeholder="Search by name, work, or section" style="flex:1;min-width:240px;font-family:inherit;font-size:15px;padding:12px 16px;border:1px solid #DDDAD0;background:#FFFFFF;color:#1C1B19;outline:none" style-focus="border-color:{{ goldInk }}">
+          <span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6E6759;white-space:nowrap">{{ ndCount }} of {{ ndTotal }}</span>
+        </div>
+
         <div style="display:grid;grid-template-columns:{{ gCards }};gap:28px">
-          <sc-for list="{{ moreNotables }}" as="n" hint-placeholder-count="3">
+          <sc-for list="{{ ndList }}" as="n" hint-placeholder-count="6">
             <div style="background:#FFFFFF;border:1px solid #DDDAD0;display:flex;flex-direction:column">
-              <div style="height:260px;padding:10px">
-                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ n.slot }}" shape="rect" placeholder="{{ n.ph }}" src="{{ n.src }}" fit="cover" hint-size="100%,240px"></x-import>
+              <div style="height:260px;padding:10px;flex:none">
+                <img src="{{ n.img }}" alt="" data-portrait="1" style="width:100%;height:100%;object-fit:contain;object-position:center;background:#20201C;display:{{ n.imgDisplay }}">
+                <div style="width:100%;height:100%;display:{{ n.hasImg }};align-items:center;justify-content:center;background:linear-gradient(150deg,#2B2A25 0%,#1C1B19 100%);overflow:hidden">
+                  <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(72px,14vw,128px);letter-spacing:0.02em;line-height:1;color:transparent;background:linear-gradient(160deg,{{ goldHi }} 0%,#A88A22 100%);-webkit-background-clip:text;background-clip:text">{{ n.initial }}</span>
+                </div>
               </div>
-              <div style="padding:22px 26px 30px;display:flex;flex-direction:column;gap:10px">
-                <span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8A6D12">{{ n.tag }}</span>
-                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:27px;line-height:1.1">{{ n.name }}</span>
-                <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:17px;color:#6E6759">{{ n.era }}</span>
-                <span style="font-size:14.5px;line-height:1.65;color:#6E6759">{{ n.blurb }}</span>
+              <div style="padding:22px 26px 28px;display:flex;flex-direction:column;gap:9px;flex:1">
+                <span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:{{ goldInk }}">{{ n.type }}</span>
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:24px;line-height:1.15">{{ n.name }}</span>
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:16px;color:#6E6759;display:{{ n.datesDisplay }}">{{ n.dates }}</span>
+                <span style="font-size:14.5px;line-height:1.65;color:#4A4438;display:{{ n.bioDisplay }}">{{ n.bio }}</span>
+                <span style="font-size:13.5px;line-height:1.6;color:#6E6759;display:{{ n.milDisplay }}">{{ n.mil }}</span>
+                <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8A8371;margin-top:auto;padding-top:12px">{{ n.place }}</span>
+                <a href="{{ n.link }}" style="display:{{ n.linkDisplay }};font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldInk }};text-decoration:none;border-bottom:1px solid {{ gold }};padding-bottom:3px;align-self:flex-start" style-hover="color:#1C1B19;border-color:#1C1B19">Read more →</a>
               </div>
             </div>
           </sc-for>
         </div>
         <div style="margin-top:56px;background:{{ dark }};padding:clamp(28px,5vw,48px);display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap">
-          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:clamp(22px,4vw,28px);line-height:1.35;color:#F6F4EA;margin:0;max-width:56ch">&ldquo;What looks like a cemetery is actually an act of resistance &mdash; 124 years of refusing to let Black history be buried twice.&rdquo;</p>
-          <span onClick="{{ goMap }}" style="cursor:pointer;background:{{ gold }};color:#33301F;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;white-space:nowrap" style-hover="background:#EFC94C">Walk the Grounds</span>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:clamp(22px,4vw,28px);line-height:1.35;color:#F6F4EA;margin:0;max-width:56ch">“What looks like a cemetery is actually an act of resistance — 124 years of refusing to let Black history be buried twice.”</p>
+          <span onClick="{{ goMap }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;white-space:nowrap" style-hover="background:{{ goldHi }}">Walk the Grounds</span>
         </div>
       </div>
     </section>
 
+  </main>
+  </sc-if>
+
+  <!-- ============ JUBILEE / LETTERS TO THE ANCESTORS ============ -->
+  <sc-if value="{{ isJubilee }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Letters to the Ancestors">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Jubilee School × Eden Cemetery</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08;max-width:18ch;text-wrap:balance">Letters to the Ancestors</h1>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Students at Jubilee School in Philadelphia — from second grade through eighth, and alumni who came back to help — researched the people who rest at Eden and wrote to them. Introductions, stories, letters, and poems, in the students’ own words. Choose a name to read.</p>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:4px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;color:{{ gold }};line-height:1">{{ jubCount }}</span><span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ dmute }}">People honored</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;color:{{ gold }};line-height:1">{{ jubPieces }}</span><span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ dmute }}">Stories, letters &amp; poems</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-comment-anchor="" style="background:#FFD23F">
+      <div style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:18px;color:#1B1712">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;font-weight:700">Take it with you</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(28px,4.5vw,44px);margin:0;line-height:1.05;text-wrap:balance">Find the Ancestors: the kids’ map</h2>
+          <p style="font-size:16.5px;line-height:1.7;margin:0;max-width:52ch;text-wrap:pretty">A one-page treasure map of Eden. Follow the numbers, find all twelve markers, and check them off as you go. Print it at home or at school and bring it on your visit.</p>
+          <a href="./kids-map.html" style="display:inline-flex;align-items:center;gap:12px;align-self:flex-start;padding:14px 22px;background:#1B1712;color:#FFD23F;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none" style-hover="background:#FF6B2C;color:#FFFFFF">Open &amp; print the map →</a>
+          <span style="font-size:13px;color:#4A4538">Prints on one landscape sheet · save as PDF from the print dialog</span>
+        </div>
+        <a href="./kids-map.html" style="display:block;background:#FFFFFF;padding:10px;box-shadow:0 18px 40px rgba(27,23,18,0.25);transform:rotate(-1.2deg);text-decoration:none" style-hover="transform:rotate(0deg)">
+          <div data-km-preview="1" style="position:relative;width:100%;aspect-ratio:11/8.5;overflow:hidden;background:#FFFFFF">
+            <iframe src="./kids-map.html?embed=1" tabIndex="-1" scrolling="no" style="position:absolute;top:0;left:0;width:1100px;height:850px;border:0;transform-origin:0 0;transform:scale(var(--kmScale,0.5));pointer-events:none" title="Preview of the kids' map"></iframe>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,64px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:36px">
+
+        <div style="display:grid;grid-template-columns:{{ gDir }};gap:1px;background:#DDDAD0;border:1px solid #DDDAD0">
+          <sc-for list="{{ jubList }}" as="h" hint-placeholder-count="8">
+            <div onClick="{{ h.pick }}" style="cursor:pointer;background:{{ h.bg }};padding:20px 22px;display:flex;flex-direction:column;gap:10px;border-left:3px solid {{ h.edge }}" style-hover="background:#FBFAF6">
+              <div style="width:100%;aspect-ratio:4/3;background:{{ dark }};position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+                <img src="{{ h.img }}" alt="{{ h.name }}" style="display:{{ h.imgDisplay }};position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:sepia(0.12)">
+                <span style="display:{{ h.initialsDisplay }};font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:56px;letter-spacing:0.04em;color:{{ gold }};opacity:0.85;line-height:1">{{ h.initials }}</span>
+              </div>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:19px;line-height:1.15;color:#1B1712">{{ h.name }}</span>
+              <span style="font-size:12px;letter-spacing:0.02em;color:#6E6759;line-height:1.5">{{ h.students }}</span>
+              <span style="margin-top:auto;padding-top:6px;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:{{ goldInk }}">{{ h.kinds }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ jubHas }}" hint-placeholder-val="{{ true }}">
+        <article style="background:#FFFFFF;border:1px solid #DDDAD0;display:grid;grid-template-columns:{{ gWhy }};gap:0;align-items:start">
+          <div style="position:sticky;top:24px;background:{{ dark }};color:#F6F4EA;padding:clamp(32px,4vw,52px) clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:22px">
+            <img src="{{ jubSel.img }}" alt="{{ jubSel.name }}" style="display:{{ jubSel.imgDisplay }};width:100%;max-height:360px;object-fit:contain;object-position:center;background:#111110;border:1px solid {{ dline }};filter:sepia(0.12)">
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Introduction</span>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,4.2vw,42px);margin:0;line-height:1.08;text-wrap:balance">{{ jubSel.name }}</h2>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:17px;color:{{ dmute }};display:{{ jubSel.datesDisplay }}">{{ jubSel.dates }}</span>
+            <p style="font-size:16.5px;line-height:1.8;margin:0;color:#EDEBDD">{{ jubSel.intro }}</p>
+            <span style="font-size:13px;line-height:1.6;color:{{ dmute }};border-top:1px solid {{ dline }};padding-top:16px">{{ jubSel.students }}</span>
+            <span onClick="{{ jubSel.goMap }}" style="display:{{ jubSel.mapDisplay }};cursor:pointer;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ gold }};border-bottom:2px solid {{ gold }};padding-bottom:4px" style-hover="color:{{ goldHi }}">Find them on the map →</span>
+          </div>
+
+          <div style="padding:clamp(32px,4vw,52px) clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:40px">
+
+            <div style="display:{{ jubSel.storyDisplay }};flex-direction:column;gap:14px">
+              <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Their Story</span>
+              <sc-for list="{{ jubSel.story }}" as="p" hint-placeholder-count="3">
+                <p style="font-size:16px;line-height:1.85;color:#2B2820;margin:0;max-width:68ch">{{ p }}</p>
+              </sc-for>
+            </div>
+
+            <div style="display:{{ jubSel.letterDisplay }};flex-direction:column;gap:14px;background:#F5F4F0;border:1px solid #DDDAD0;padding:28px 30px">
+              <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">A Letter</span>
+              <sc-for list="{{ jubSel.letter }}" as="p" hint-placeholder-count="2">
+                <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;line-height:1.75;color:#2B2820;margin:0;max-width:62ch">{{ p }}</p>
+              </sc-for>
+              <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6E6759;margin-top:4px">— Jubilee School</span>
+            </div>
+
+            <div style="display:{{ jubSel.poemsDisplay }};flex-direction:column;gap:28px">
+              <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Poems &amp; Odes</span>
+              <sc-for list="{{ jubSel.poems }}" as="pm" hint-placeholder-count="1">
+                <div style="display:flex;flex-direction:column;gap:10px;border-left:2px solid {{ gold }};padding-left:22px">
+                  <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#1B1712;line-height:1.2">{{ pm.title }}</span>
+                  <span style="display:{{ pm.noteDisplay }};font-size:13px;line-height:1.6;color:#6E6759;font-style:italic">{{ pm.note }}</span>
+                  <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;line-height:1.7;color:#2B2820;margin:0;white-space:pre-line;max-width:60ch">{{ pm.text }}</p>
+                  <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6E6759">— {{ pm.by }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+          </div>
+        </article>
+        </sc-if>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #DDDAD0;padding-top:24px">
+          <span style="font-size:13px;line-height:1.6;color:#6E6759;max-width:70ch">{{ jubCredit }} More poems, haiku, and letters are still being written — this page will grow as the students finish them.</span>
+          <span onClick="{{ goNotables }}" style="cursor:pointer;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ goldInk }};border-bottom:1px solid {{ goldInk }};padding-bottom:3px;white-space:nowrap" style-hover="color:#5F4A08">All Notable Residents →</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0">
+      <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(48px,7vw,88px);display:flex;flex-direction:column;gap:20px">
+        <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }};font-weight:600">Support the young authors</span>
+        <a href="https://www.jubileeschool.net/books" style="display:flex;flex-wrap:wrap;gap:28px 36px;align-items:center;background:#1B1712;color:#F6F4EA;padding:clamp(20px,4vw,28px);text-decoration:none;max-width:1200px;margin:0 auto" style-hover="background:#2B2620">
+          <img src="https://static1.squarespace.com/static/6740c9bd88cd690aa5290aec/6740e2e893bf7b5caab7316a/69860a18d969c935e4d2b599/1788156103842/FINAL_Philly%2BHistory%2BMakers_COVER.jpg?format=750w" alt="Book cover: Celebrating History Makers from Philadelphia's Black Community" style="flex:0 1 240px;width:240px;max-width:100%;aspect-ratio:1;object-fit:cover;display:block;box-shadow:0 10px 24px rgba(0,0,0,0.45);transform:rotate(-2deg);margin:0 auto">
+          <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px;min-width:0">
+            <span style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#FFD23F;font-weight:700">Jubilee Voices Publishing House</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.15;text-wrap:balance">Celebrating History Makers from Philadelphia’s Black Community</span>
+            <span style="font-size:14.5px;line-height:1.65;color:#CFCCC4;text-wrap:pretty">Written, illustrated, and self-published by Jubilee School students — the same young historians behind these letters. Every copy supports the school’s student publishing program, and there are more titles where this one came from.</span>
+            <span style="display:inline-flex;align-items:center;gap:10px;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FFD23F;border-bottom:2px solid #FFD23F;padding-bottom:4px;align-self:flex-start">See all the books →</span>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
   </sc-if>
 
@@ -352,86 +652,137 @@
       <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
         <div style="display:flex;align-items:center;gap:14px">
           <span style="width:36px;height:1px;background:{{ gold }}"></span>
-          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Time Travel &mdash; The Past in the Present</span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Time Travel — The Past in the Present</span>
         </div>
         <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Grounds Map &amp; Tours</h1>
-        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Use the interactive map to navigate Eden&rsquo;s 53 acres, locate historic sections &mdash; including the reinterred grounds of Lebanon and Olive Cemeteries &mdash; and find the resting places of notable residents.</p>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Use the interactive map to navigate Eden’s 53 acres, locate historic sections — including the reinterred grounds of Lebanon and Olive Cemeteries — and find the resting places of notable residents.</p>
+        <span onClick="{{ goWalks }}" style="align-self:flex-start;margin-top:8px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldHi }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#F6F4EA">Self-guided walks →</span>
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,72px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:36px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:stretch">
+          <div style="background:#FFFFFF;border:1px solid #DDDAD0;padding:30px;display:flex;flex-direction:column;gap:16px">
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Visiting Hours</span>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:600">Daily 8:00am – 4:30pm</span>
+              <span style="font-size:14px;line-height:1.6;color:#6E6759">Grounds open every day of the year. Office hours Mon–Fri.</span>
+            </div>
+            <div style="height:1px;background:#DDDAD0"></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Getting Here</span>
+              <span style="font-size:14px;line-height:1.7;color:#4A4438">1434 Springfield Road<br>Collingdale, PA 19023<br>610‑583‑8737</span>
+            </div>
+          </div>
+          <div style="background:{{ dark }};padding:30px;display:flex;flex-direction:column;gap:14px">
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Guided Tours</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;color:#F6F4EA;line-height:1.25">Hear the stories behind the stones.</span>
+            <span style="font-size:14px;line-height:1.7;color:{{ dmute }}">Docent-led walking tours for groups, schools, and researchers — by appointment.</span>
+            <a href="tel:6105838737" style="align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ gold }};border-bottom:2px solid {{ gold }};padding-bottom:5px;text-decoration:none" style-hover="color:#F6F4EA">Contact us · 610‑583‑8737</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="border:1px solid #DDDAD0;background:#FFFFFF;padding:0;height:clamp(640px,90vh,1100px);box-sizing:border-box">
+            <iframe src="{{ mapSrc }}" style="width:100%;height:100%;border:0;display:block" title="Eden Cemetery interactive grounds map"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ WALKS ============ -->
+  <sc-if value="{{ isWalks }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Self-Guided Walks">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Time Travel — The Past in the Present</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Self-Guided Walks</h1>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Walk the grounds at your own pace. Two phone-friendly walks lead you through Eden’s historic sections — including the reinterred grounds of Lebanon and Olive Cemeteries — and the people who rest there.</p>
+        <span onClick="{{ goMap }}" style="align-self:flex-start;margin-top:8px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldHi }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#F6F4EA">Open the interactive map →</span>
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0;color:#1B1712">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,5vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,64px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Choose a walk</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,42px);margin:0;line-height:1.1;text-wrap:balance">Each stop shows where you are on the plan and tells the stories of the graves around you.</h2>
+          <p style="font-size:16px;line-height:1.75;color:#4A4438;margin:0;max-width:56ch;text-wrap:pretty">Open a walk on your phone before you set out, or print a route sheet to carry along. Take care — the ground can be uneven.</p>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:6px">
+            <a href="./tour-short.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:{{ gold }};color:{{ goldText }};text-decoration:none;min-height:72px" style-hover="background:{{ goldHi }}">
+              <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.15">Short Walk</span><span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85">Four stops · Richard Allen, Lehmann, Lebanon, John Brown</span></span>
+              <span aria-hidden="true" style="font-size:26px;line-height:1">→</span>
+            </a>
+            <a href="./tour-long.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border:1.5px solid #1B1712;color:#1B1712;text-decoration:none;min-height:72px" style-hover="background:#1B1712;color:{{ goldHi }}">
+              <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.15">Full Walk</span><span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85">Eight stops · adds Celestine, Bowers, and Olive</span></span>
+              <span aria-hidden="true" style="font-size:26px;line-height:1">→</span>
+            </a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px"><span style="color:#6E6759">Print a route sheet:</span><a href="./tour-short-print.pdf" download style="color:{{ goldInk }};font-weight:600;text-decoration:none;border-bottom:1px solid {{ goldInk }};padding-bottom:2px">Short walk (PDF)</a><a href="./tour-long-print.pdf" download style="color:{{ goldInk }};font-weight:600;text-decoration:none;border-bottom:1px solid {{ goldInk }};padding-bottom:2px">Full walk (PDF)</a></div>
+        </div>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+          <img src="./assets/harmony-monument.jpg" alt="The African Friends to Harmony monument at Eden Cemetery under a blue sky" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%;border:1px solid #DDDAD0">
+          <figcaption style="font-size:13px;line-height:1.6;color:#6E6759;margin:0">The African Friends to Harmony monument — 136 burials from West Philadelphia’s oldest African American burial ground (1826–1882), rediscovered in 2018 and reinterred here with dignity.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ FIND A LOT ============ -->
+  <sc-if value="{{ isLots }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Find a Lot">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Lot &amp; Grave Locator</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Find a Lot</h1>
+        <p style="font-size: 17px; line-height: 1.75; color: {{ dmute }}; margin: 0; max-width: 72ch; font-style: normal">Eden is divided into lots.&nbsp; People are buried in lots. Use Find a Grave to search for the person and find their lot number. Then use the interactive lot locator below.&nbsp; Please note that locations are approximate within a few feet.&nbsp;</p>
       </div>
     </section>
 
     <section style="background:#F5F4F0">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,72px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gMap }};gap:40px;align-items:start">
         <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="border:1px solid #DDDAD0;background:#FFFFFF;padding:12px">
-            <iframe src="./eden-map.html" style="width:100%;height:clamp(480px,100vw,680px);border:0;display:block" title="Eden Cemetery interactive grounds map"></iframe>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6E6759">Lot locator — use the search box in the map to find a name, section, or lot number.</span>
+            <a href="https://1838.maps.arcgis.com/apps/instant/sidebar/index.html?appid=c8868bd734c54e39a2475ff723a54e49" style="cursor:pointer;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:{{ goldInk }};border:1px solid #DDDAD0;padding:9px 14px;white-space:nowrap" style-hover="background:#1C1B19;border-color:#1C1B19;color:{{ goldHi }}">Open full screen ↗</a>
           </div>
-          <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6E6759">Notable burials map &mdash; search a name, filter by category, or tap a dot for the story.</span>
+          <div style="border:1px solid #DDDAD0;background:#FFFFFF;padding:12px;height:clamp(560px,90vh,780px);box-sizing:border-box">
+            <iframe src="https://1838.maps.arcgis.com/apps/instant/sidebar/index.html?appid=c8868bd734c54e39a2475ff723a54e49" style="width:100%;height:100%;border:0;display:block" title="Eden Cemetery lot and grave locator" frameborder="0" allowfullscreen=""></iframe>
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:20px">
           <div style="background:#FFFFFF;border:1px solid #DDDAD0;padding:30px;display:flex;flex-direction:column;gap:16px">
-            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8A6D12">Visiting Hours</span>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:600">Daily 8:00am &ndash; 4:30pm</span>
-              <span style="font-size:14px;line-height:1.6;color:#6E6759">Grounds open every day of the year. Office hours Mon&ndash;Fri.</span>
-            </div>
-            <div style="height:1px;background:#DDDAD0"></div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8A6D12">Getting Here</span>
-              <span style="font-size:14px;line-height:1.7;color:#4A4438">1434 Springfield Road<br>Collingdale, PA 19023<br>610&#8209;583&#8209;8737</span>
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">How to Search</span>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;gap:12px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:16px;color:{{ goldInk }};flex:0 0 auto">1.</span><span style="font-size:14px;line-height:1.6;color:#4A4438">Click the 'Enter a Lot Number' search bar inside the map and type a lot number.&nbsp;<br></span></div>
+              <div style="display:flex;gap:12px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:16px;color:{{ goldInk }};flex:0 0 auto">2.</span><span style="font-size:14px;line-height:1.6;color:#4A4438">Select a result to zoom to the parcel and open its record.</span></div>
+              
             </div>
           </div>
           <div style="background:{{ dark }};padding:30px;display:flex;flex-direction:column;gap:14px">
-            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Guided Tours</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;color:#F6F4EA;line-height:1.25">Hear the stories behind the stones.</span>
-            <span style="font-size:14px;line-height:1.7;color:{{ dmute }}">Docent-led walking tours and golf-cart tours for groups, schools, and researchers &mdash; by appointment.</span>
-            <span style="cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ gold }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#EFC94C">Learn More &rarr;</span>
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Don’t Know the Lot Number?</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:600;color:#F6F4EA;line-height:1.25">Look it up on Find a Grave first.</span>
+            <span style="font-size:14px;line-height:1.7;color:{{ dmute }}">Search your ancestor on Eden’s Find a Grave listing to get their section and lot number — then come back here and enter it in the map to pinpoint the exact location.</span>
+            <a href="https://www.findagrave.com/cemetery/44744/memorial-search?cemeteryName=Eden+Cemetery&amp;orderby=r&amp;page=1" style="cursor:pointer;align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ gold }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:{{ goldHi }}">Go to Find a Grave ↗</a>
           </div>
           <div style="border:1px solid #CFCBBF;padding:24px 26px;display:flex;flex-direction:column;gap:8px">
-            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:#8A6D12">On the Map</span>
-            <span style="font-size:14px;line-height:1.8;color:#4A4438">&bull;&nbsp; Historic sections &amp; reinterred grounds<br>&bull;&nbsp; Notable resident grave sites<br>&bull;&nbsp; Entrances, office &amp; accessible routes<br>&bull;&nbsp; Suggested self-guided walking route</span>
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">CONTACT US FOR ADDITIONAL ASSISTANCE</span>
+            <span style="font-size:14px;line-height:1.8;color:#4A4438">1434 Springfield Road<br>Collingdale, PA 19023<br>610‑583‑8737<br>info@edencemetery.org</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section style="background:#FFFFFF;border-top:1px solid #DDDAD0">
-      <div style="max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,76px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:28px">
-
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;align-items:center;gap:14px">
-              <span style="width:36px;height:1px;background:#8A6D12"></span>
-              <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#8A6D12">Who Rests Here</span>
-            </div>
-            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,42px);margin:0;line-height:1.1">Directory of Notable Residents</h2>
-          </div>
-          <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6E6759;padding-bottom:6px">Showing {{ dirCount }}</span>
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <input type="search" value="{{ dirQ }}" onChange="{{ dirSearch }}" placeholder="Search a name, section, or story…" style="flex:1 1 260px;max-width:360px;padding:11px 14px;border:1px solid #DDDAD0;background:#F5F4F0;font-family:'Instrument Sans',sans-serif;font-size:14px;color:#1B1712;outline:none">
-          <sc-for list="{{ dirCats }}" as="c" hint-placeholder-count="6">
-            <span onClick="{{ c.click }}" style="cursor:pointer;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;padding:9px 13px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};white-space:nowrap">{{ c.label }}</span>
-          </sc-for>
-        </div>
-
-        <div style="display:grid;grid-template-columns:{{ gDir }};gap:1px;background:#DDDAD0;border:1px solid #DDDAD0">
-          <sc-for list="{{ dirPeople }}" as="p" hint-placeholder-count="9">
-            <div style="background:#FFFFFF;padding:22px 24px;display:flex;flex-direction:column;gap:9px" style-hover="background:#FBFAF6">
-              <img src="{{ p.pic }}" alt="{{ p.n }}" style="display:{{ p.picDisplay }};width:100%;height:220px;object-fit:cover;object-position:top;border:1px solid #DDDAD0;margin-bottom:4px">
-              <span style="align-self:flex-start;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#FFFFFF;background:{{ p.catColor }};padding:3px 9px;white-space:nowrap">{{ p.cat }}</span>
-              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;line-height:1.15;color:#1B1712">{{ p.n }}</span>
-              <span style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:15px;color:#6E6759">{{ p.d }}</span>
-              <span style="font-size:13.5px;line-height:1.6;color:#4A4438">{{ p.bio }}</span>
-              <a href="{{ p.hist }}" target="_blank" rel="noopener" style="display:{{ p.histDisplay }};align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8A6D12;border-bottom:1px solid #8A6D12;padding-bottom:3px">Learn More &rarr;</a>
-              <span style="margin-top:auto;padding-top:8px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8A6D12">{{ p.plot }}</span>
-            </div>
-          </sc-for>
-        </div>
-
-        <span style="display:{{ dirEmptyDisplay }};font-size:14px;color:#6E6759">No residents match that search yet &mdash; try a surname or a section name.</span>
-        <span onClick="{{ dirShowAll }}" style="display:{{ dirMoreDisplay }};align-self:center;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#8A6D12;border:1px solid #8A6D12;padding:14px 28px" style-hover="background:#8A6D12;color:#FFFFFF">{{ dirMoreLabel }}</span>
-
       </div>
     </section>
 
@@ -449,52 +800,331 @@
           <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Stewardship &amp; Service</span>
         </div>
         <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Friends of Eden</h1>
-        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">We need Eden not just because of what happened in the past &mdash; but because of what is happening right now. The Friends of Eden fund preservation, education, and access, so the stories this ground holds can teach future generations.</p>
-        <span style="cursor:pointer;align-self:flex-start;background:{{ gold }};color:#33301F;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;margin-top:6px" style-hover="background:#EFC94C">Join or Give Today</span>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">We need Eden not just because of what happened in the past — but because of what is happening right now. The Friends of Eden fund preservation, education, and access, so the stories this ground holds can teach future generations.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px">
+          <a href="tel:+16105838737" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;text-decoration:none" style-hover="background:{{ goldHi }}">Call 610‑583‑8737</a>
+          <a href="mailto:info@edencemetery.org?subject=Supporting%20Eden%20Cemetery" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid {{ dline }};color:#F6F4EA;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;text-decoration:none" style-hover="border-color:{{ goldHi }};color:{{ goldHi }}">Email info@edencemetery.org</a>
+        </div>
       </div>
     </section>
 
     <section style="background:#F5F4F0">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px)">
-        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:52px">
-          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#8A6D12">What Your Support Made Possible</span>
-          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">Recent accomplishments</h2>
-        </div>
         <div style="display:grid;grid-template-columns:{{ gCards }};gap:28px">
-          <sc-for list="{{ accomplishments }}" as="a" hint-placeholder-count="3">
-            <div style="background:#FFFFFF;border:1px solid #DDDAD0;display:flex;flex-direction:column">
-              <div style="height:220px;padding:10px">
-                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ a.slot }}" shape="rect" placeholder="{{ a.ph }}" hint-size="100%,200px"></x-import>
-              </div>
-              <div style="padding:22px 26px 30px;display:flex;flex-direction:column;gap:10px">
-                <span style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#8A6D12">{{ a.when }}</span>
-                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px;line-height:1.15">{{ a.title }}</span>
-                <span style="font-size:14.5px;line-height:1.65;color:#6E6759">{{ a.blurb }}</span>
+          <div style="border:1px solid #DDDAD0;padding:34px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:{{ goldInk }}">Preserve</span>
+            <span style="font-size:14.5px;line-height:1.7;color:#6E6759">Monument conservation, grounds care, and restoration of the historic sections reinterred from Lebanon and Olive Cemeteries.</span>
+          </div>
+          <div style="border:1px solid #DDDAD0;padding:34px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:{{ goldInk }}">Educate</span>
+            <span style="font-size:14.5px;line-height:1.7;color:#6E6759">School programs, research support, and public tours that connect visitors with 93,000 stories of ordinary people who did extraordinary things.</span>
+          </div>
+          <div style="border:1px solid #DDDAD0;padding:34px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:{{ goldInk }}">Sustain</span>
+            <span style="font-size:14.5px;line-height:1.7;color:#6E6759">An endowment for the next century of stewardship — so Eden can keep preserving memory and cultural continuity.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archival records campaign -->
+    <section style="background:{{ darker }};color:#F6F4EA;border-top:1px solid {{ dline }}">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Protect Eden’s Legacy</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1;text-wrap:balance">The archives are the evidence. They are also at risk.</h2>
+          <p style="font-size:16.5px;line-height:1.8;color:{{ dmute }};margin:0">Eden’s records hold the burials of this 53‑acre site since 1902 — and the records of the dislocated 18th and 19th century African American burial grounds Eden received. Decades of use and imperfect storage have taken their toll.</p>
+          <p style="font-size:16.5px;line-height:1.8;color:{{ dmute }};margin:0">Protecting them means safe housing and secure storage. Preserving them means stabilization and conservation, then digitization, transcription, and entry into a records management system — so they can be searched, studied, and used without further damage.</p>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:20px;line-height:1.5;color:{{ gold }};margin:0">Protecting these records keeps the lived stories of people and communities from vanishing.</p>
+          <figure style="margin:28px 0 0;padding:32px 0 0;border-top:1px solid {{ dline }};display:flex;flex-direction:column;gap:18px">
+            <blockquote style="margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.35;color:#F6F4EA;text-wrap:pretty">&ldquo;Cemeteries&hellip; are more than places of burial. They are an archive of human experience &mdash; and for many Black Americans, the way genealogy becomes possible at all.&rdquo;</blockquote>
+            <figcaption style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:{{ gold }}">&mdash; Dr. Henry Louis Gates Jr.</figcaption>
+          </figure>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="border:1px solid {{ dline }};background:{{ dark }};padding:12px">
+              <img src="assets/archive-ledgers.jpg" alt="Shelves of Eden Cemetery's original section and interment ledgers, their spines patched with tape and hand-lettered labels" style="width:100%;height:340px;object-fit:cover;object-position:center;display:block">
+            </div>
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:{{ dsub }};line-height:1.5">Section books and interment ledgers · Eden Cemetery archive</span>
+          </div>
+          <div style="border:1px solid {{ dline }};background:{{ dark }};padding:34px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px;height:366px;box-sizing:border-box">
+            <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ dsub }}">Current ask</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,8vw,64px);line-height:1;color:{{ gold }}">$75,000</span>
+            <span style="font-size:15px;line-height:1.7;color:{{ dmute }}">toward conservation, digitization, and preservation of Eden’s records — part of a $250,000 Phase One archival preservation effort.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px)">
+        <div style="background:{{ dark }};padding:clamp(32px,6vw,56px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">That’s Ours. It Has Been Ours From the Beginning.</span>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(25px,4.5vw,34px);font-weight:600;line-height:1.3;color:#F6F4EA;margin:0;max-width:30ch">Help Eden survive — so the stories it holds can teach us ways to improve our now.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+            <a href="tel:+16105838737" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 34px;text-decoration:none" style-hover="background:{{ goldHi }}">Call 610‑583‑8737</a>
+            <a href="mailto:info@edencemetery.org?subject=Supporting%20Eden%20Cemetery" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid {{ dline }};color:#F6F4EA;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 34px;text-decoration:none" style-hover="border-color:{{ goldHi }};color:{{ goldHi }}">Email Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ MISSION & STAFF ============ -->
+  <sc-if value="{{ isMission }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Mission and Staff">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Who We Are</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08;text-wrap:balance">Mission, Staff &amp; Board</h1>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">The people and principles that care for Eden — its grounds, its records, and the families it serves.</p>
+      </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section style="background:#F5F4F0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Our Mission</span>
+          <p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(21px,2.6vw,28px);line-height:1.35;margin:0;color:#1B1712;text-wrap:pretty">Historic Eden Cemetery exists to honor, preserve, and steward the burial ground, records, and legacy of African Americans laid to rest at Eden, while ensuring dignity in burial, integrity in historical preservation, and service to present and future generations.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;background:{{ dark }};color:#F6F4EA;padding:clamp(28px,4vw,40px)">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Our Vision</span>
+          <p style="font-size:17px;line-height:1.75;margin:0;color:{{ dmute }};text-wrap:pretty">Historic Eden Cemetery will be a protected and respected historic site where African American history is preserved, burial records are secure and accessible, families are served with care and respect, and the legacy of those interred is safeguarded for generations to come.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Board -->
+    <section style="background:#EBE9E2;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:grid;grid-template-columns:{{ gHalf }};gap:clamp(28px,5vw,64px);align-items:center">
+          <div style="display:flex;flex-direction:column;gap:14px;max-width:70ch">
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Board of Directors</span>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">Eden Cemetery Company</h2>
+            <p style="font-size:16px;line-height:1.75;color:#4A4438;margin:0;max-width:60ch">Governance and oversight for the grounds, records, and long-term future of Eden — a trust that began with the five founders who signed the company’s charter in June 1902.</p>
+          </div>
+          <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+            <img src="assets/charter-1902.png" alt="Charter of the Eden Cemetery Company, witnessed June 20, 1902, with the signatures and seals of the five founders" style="width:100%;display:block;border:1px solid #DDDAD0;background:#FFFFFF;padding:8px;box-shadow:0 12px 30px rgba(27,23,18,0.14)">
+            <figcaption style="font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:#6E6759;line-height:1.6">Charter of the Eden Cemetery Company · Witnessed June 20, 1902</figcaption>
+          </figure>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:20px">
+          <sc-for list="{{ board }}" as="b" hint-placeholder-count="9">
+            <div style="background:{{ b.bg }};color:{{ b.fg }};border:1px solid {{ b.line }};padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px;min-height:150px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:15px;letter-spacing:0.06em;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid {{ b.accent }};color:{{ b.accent }};border-radius:50%">{{ b.initials }}</span>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:auto">
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:21px;line-height:1.15">{{ b.name }}</span>
+                <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ b.accent }}">{{ b.role }}</span>
               </div>
             </div>
           </sc-for>
         </div>
+      </div>
+    </section>
 
-        <div style="margin-top:64px;display:grid;grid-template-columns:{{ gCards }};gap:28px">
-          <div style="border:1px solid #DDDAD0;padding:34px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:#8A6D12">Preserve</span>
-            <span style="font-size:14.5px;line-height:1.7;color:#6E6759">Monument conservation, grounds care, and restoration of the historic sections reinterred from Lebanon and Olive Cemeteries.</span>
+    <!-- Values -->
+    <section style="background:#F5F4F0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:70ch">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Values</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">What guides our care</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:1px;background:#DDDAD0;border:1px solid #DDDAD0">
+          <sc-for list="{{ values }}" as="v" hint-placeholder-count="7">
+            <div style="background:#FFFFFF;padding:30px 28px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,3vw,24px);color:{{ goldInk }};line-height:1.15">{{ v.title }}</span>
+              <span style="font-size:15px;line-height:1.65;color:#4A4438;text-wrap:pretty">{{ v.text }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff -->
+    <section style="background:#EBE9E2">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:70ch">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Staff</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">The Eden team</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:20px">
+          <sc-for list="{{ staff }}" as="s" hint-placeholder-count="8">
+            <div style="background:#FFFFFF;border:1px solid #DDDAD0;padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:{{ goldInk }}">{{ s.role }}</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;line-height:1.15;color:#1B1712">{{ s.name }}</span>
+              <a href="{{ s.mailto }}" style="font-size:14px;color:#4A4438;text-decoration:none;border-bottom:1px solid #DDDAD0;padding-bottom:2px;align-self:flex-start;overflow-wrap:anywhere" style-hover="color:{{ goldInk }};border-color:{{ goldInk }}">{{ s.email }}</a>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ SERVICES ============ -->
+  <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Cemetery Services">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Cemetery Services</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08;text-wrap:balance">Care and dignity, for those entrusted to us.</h1>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Eden commemorates those entrusted to our service with care and dignity, and comforts the bereaved in a tranquil, natural landscape. We offer burial and cremation options, memorials and headstones, and pre‑need arrangements.</p>
+      </div>
+    </section>
+
+    <!-- Burial options -->
+    <section style="background:#F5F4F0;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:70ch">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Burial Options</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">Burial and cremation</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:1px;background:#DDDAD0;border:1px solid #DDDAD0">
+          <sc-for list="{{ serviceGroups }}" as="s" hint-placeholder-count="3">
+            <div style="background:#FFFFFF;padding:34px 32px;display:flex;flex-direction:column;gap:16px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(21px,3.6vw,27px);color:{{ goldInk }};line-height:1.15">{{ s.title }}</span>
+              <div style="display:flex;flex-direction:column;gap:11px">
+                <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="4">
+                  <div style="display:flex;gap:12px;align-items:baseline">
+                    <span style="width:5px;height:5px;background:{{ gold }};flex:0 0 auto;margin-top:2px"></span>
+                    <span style="font-size:15px;line-height:1.65;color:#4A4438">{{ it }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:clamp(19px,3.4vw,24px);line-height:1.5;color:{{ goldInk }};margin:0;max-width:60ch">The lives of those who have gone before us are preserved in the memories of the living.</p>
+      </div>
+    </section>
+
+    <!-- Memorials -->
+    <section style="background:#EBE9E2;border-bottom:1px solid #DDDAD0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:74ch">
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Memorials &amp; Headstones</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5.5vw,44px);margin:0;line-height:1.1">Everyone deserves a tangible tribute.</h2>
+          <p style="font-size:16.5px;line-height:1.8;color:#4A4438;margin:0">Anyone who has loved a spouse, raised a family, taught children kindness and respect, or helped a friend through sickness and adversity deserves a memorial — a marker at the graveside that represents a life and what it meant to others.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:{{ gCards }};gap:28px">
+          <sc-for list="{{ memorialTypes }}" as="m" hint-placeholder-count="3">
+            <div style="background:#FFFFFF;border:1px solid #DDDAD0;display:flex;flex-direction:column">
+              <div style="height:280px;padding:10px">
+                <img src="{{ m.img }}" alt="{{ m.ph }}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+              </div>
+              <div style="padding:22px 26px 30px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:24px;line-height:1.15">{{ m.title }}</span>
+                <span style="font-size:14.5px;line-height:1.7;color:#6E6759">{{ m.blurb }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:{{ dark }};padding:clamp(30px,5vw,48px);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:8px;max-width:56ch">
+            <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">In‑home consultations available</span>
+            <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(21px,3.8vw,28px);font-weight:600;line-height:1.3;color:#F6F4EA;margin:0">Eden provides memorials and headstones for use at any cemetery, not only our own.</p>
           </div>
-          <div style="border:1px solid #DDDAD0;padding:34px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:#8A6D12">Educate</span>
-            <span style="font-size:14.5px;line-height:1.7;color:#6E6759">School programs, research support, and public tours that connect visitors with 93,000 stories of ordinary people who did extraordinary things.</span>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="tel:+16105838737" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;background:{{ gold }};color:{{ goldText }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;text-decoration:none" style-hover="background:{{ goldHi }}">610‑583‑8737</a>
+            <a href="mailto:info@edencemetery.org?subject=Memorial%20consultation" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid {{ dline }};color:#F6F4EA;font-weight:500;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;text-decoration:none" style-hover="border-color:{{ goldHi }};color:{{ goldHi }}">Request a Consultation</a>
           </div>
-          <div style="border:1px solid #DDDAD0;padding:34px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,4vw,30px);font-weight:600;color:#8A6D12">Sustain</span>
-            <span style="font-size:14.5px;line-height:1.7;color:#6E6759">An endowment for the next century of stewardship &mdash; so Eden can keep preserving memory and cultural continuity.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ CONTACT ============ -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Contact Us">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Visit &amp; Contact</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08;text-wrap:balance">Fifty‑three rolling acres, open to you daily.</h1>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Eden is a place where you can visit family and friends with pride, and a site of African American historic and cultural significance. Contact us about burial options, headstones and memorials, pre‑need services, and research requests.</p>
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(52px,8vw,88px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,64px);align-items:start">
+
+        <div style="display:flex;flex-direction:column;gap:26px">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Cemetery Office</span>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(26px,5vw,38px);margin:0;line-height:1.1">Historic Eden Cemetery</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:{{ gContact }};gap:1px;background:#DDDAD0;border:1px solid #DDDAD0">
+            <sc-for list="{{ contactDetails }}" as="c" hint-placeholder-count="6">
+              <div style="background:#FFFFFF;padding:22px 24px;display:flex;flex-direction:column;gap:7px">
+                <span style="font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:{{ goldInk }}">{{ c.label }}</span>
+                <span style="font-size:15.5px;line-height:1.6;color:#1B1712;overflow-wrap:anywhere">{{ c.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#FFFFFF;border:1px solid #DDDAD0;border-left:3px solid {{ gold }};padding:24px 26px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:{{ goldInk }}">Locating a grave</span>
+            <span style="font-size:15px;line-height:1.75;color:#4A4438">If you need help finding a grave, please call the cemetery office at least 48 hours before your visit, Monday through Friday, so we can make arrangements.</span>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="tel:+16105838737" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;background:{{ goldInk }};color:#FFFFFF;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;text-decoration:none" style-hover="background:#6E5610">Call 610‑583‑8737</a>
+            <a href="mailto:info@edencemetery.org" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid {{ goldInk }};color:{{ goldInk }};font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 30px;text-decoration:none" style-hover="background:{{ goldInk }};color:#FFFFFF">Email the Office</a>
           </div>
         </div>
 
-        <div style="margin-top:56px;background:{{ dark }};padding:clamp(32px,6vw,56px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
-          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">That&rsquo;s Ours. It Has Been Ours From the Beginning.</span>
-          <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(25px,4.5vw,34px);font-weight:600;line-height:1.3;color:#F6F4EA;margin:0;max-width:30ch">Help Eden survive &mdash; so the stories it holds can teach us ways to improve our now.</p>
-          <span style="cursor:pointer;background:{{ gold }};color:#33301F;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 34px;margin-top:8px" style-hover="background:#EFC94C">Become a Friend of Eden</span>
+        <div style="background:#FFFFFF;border:1px solid #DDDAD0;padding:clamp(28px,4vw,40px);display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ goldInk }}">Send a Message</span>
+            <p style="font-size:14.5px;line-height:1.7;color:#6E6759;margin:0">Fill this in and it will open an email to the cemetery office with your details ready to send.</p>
+          </div>
+          <form onSubmit="{{ submitContact }}" style="display:flex;flex-direction:column;gap:16px">
+            <label style="display:flex;flex-direction:column;gap:7px">
+              <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#4A4438">Your name</span>
+              <input type="text" name="name" required="{{ true }}" style="padding:13px 15px;border:1px solid #DDDAD0;background:#F5F4F0;font-family:'Instrument Sans',sans-serif;font-size:15px;color:#1B1712;outline:none" style-focus="border-color:{{ goldInk }}">
+            </label>
+            <div style="display:grid;grid-template-columns:{{ gField }};gap:16px">
+              <label style="display:flex;flex-direction:column;gap:7px">
+                <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#4A4438">Email</span>
+                <input type="email" name="email" required="{{ true }}" style="padding:13px 15px;border:1px solid #DDDAD0;background:#F5F4F0;font-family:'Instrument Sans',sans-serif;font-size:15px;color:#1B1712;outline:none;width:100%;box-sizing:border-box" style-focus="border-color:{{ goldInk }}">
+              </label>
+              <label style="display:flex;flex-direction:column;gap:7px">
+                <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#4A4438">Phone (optional)</span>
+                <input type="tel" name="phone" style="padding:13px 15px;border:1px solid #DDDAD0;background:#F5F4F0;font-family:'Instrument Sans',sans-serif;font-size:15px;color:#1B1712;outline:none;width:100%;box-sizing:border-box" style-focus="border-color:{{ goldInk }}">
+              </label>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:7px">
+              <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#4A4438">How can we help?</span>
+              <select name="topic" style="padding:13px 15px;border:1px solid #DDDAD0;background:#F5F4F0;font-family:'Instrument Sans',sans-serif;font-size:15px;color:#1B1712;outline:none" style-focus="border-color:{{ goldInk }}">
+                <sc-for list="{{ contactTopics }}" as="t" hint-placeholder-count="5">
+                  <option value="{{ t }}">{{ t }}</option>
+                </sc-for>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:7px">
+              <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#4A4438">Message</span>
+              <textarea name="message" rows="6" required="{{ true }}" style="padding:13px 15px;border:1px solid #DDDAD0;background:#F5F4F0;font-family:'Instrument Sans',sans-serif;font-size:15px;line-height:1.6;color:#1B1712;outline:none;resize:vertical" style-focus="border-color:{{ goldInk }}"></textarea>
+            </label>
+            <button type="submit" style="align-self:flex-start;cursor:pointer;background:{{ goldInk }};color:#FFFFFF;border:0;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 32px" style-hover="background:#6E5610">Send Message</button>
+          </form>
         </div>
+
       </div>
     </section>
 
@@ -506,111 +1136,409 @@
     <div style="max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,72px) clamp(20px,5vw,40px) 40px;display:grid;grid-template-columns:{{ gFoot }};gap:40px 48px">
       <div style="display:flex;flex-direction:column;gap:16px">
         <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px;letter-spacing:0.04em;color:#F6F4EA">EDEN <span style="color:{{ gold }}">CEMETERY</span></span>
-        <span style="font-size:14px;line-height:1.8">1434 Springfield Road<br>Collingdale, Pennsylvania 19023<br>610&#8209;583&#8209;8737</span>
+        <span style="font-size:14px;line-height:1.8">1434 Springfield Road<br>Collingdale, Pennsylvania 19023<br>610‑583‑8737</span>
         <span style="font-size:12.5px;line-height:1.7;color:{{ dsub }}">A National Underground Railroad Network to Freedom site, listed on the National Register of Historic Places. Member, ASALH &amp; Pennsylvania Hallowed Grounds.</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Our Story</span>
-        <span onClick="{{ goHistory }}" style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Beginnings &middot; 1902</span>
-        <span onClick="{{ goNotables }}" style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Notable Residents</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Lebanon &amp; Olive Reinterments</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Eden Stories</span>
+        <span onClick="{{ goHistory }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Beginnings · 1902</span>
+        <span onClick="{{ goMission }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Mission, Staff &amp; Board</span>
+        <span onClick="{{ goNotables }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Notable Residents</span>
+        <span style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Lebanon &amp; Olive Reinterments</span>
+        <span style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Eden Stories</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Visit</span>
-        <span onClick="{{ goMap }}" style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Grounds Map</span>
-        <span onClick="{{ goMap }}" style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Tours &amp; Events</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Plan a Visit</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Burial Records &amp; Research</span>
+        <span onClick="{{ goMap }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Grounds Map</span>
+        <span onClick="{{ goWalks }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Self-Guided Walks</span>
+        <span style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Plan a Visit</span>
+        <span style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Burial Records &amp; Research</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Services &amp; Support</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Burial Options</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Memorials &amp; Headstones</span>
-        <span onClick="{{ goFriends }}" style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Friends of Eden</span>
-        <span style="font-size:14px;cursor:pointer" style-hover="color:#EFC94C">Contact Us</span>
+        <span onClick="{{ goServices }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Burial Options</span>
+        <span onClick="{{ goServices }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Memorials &amp; Headstones</span>
+        <span onClick="{{ goFriends }}" style="display:{{ friendsDisplay }};font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Friends of Eden</span>
+        <span onClick="{{ goContact }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Contact Us</span>
       </div>
     </div>
     <div style="max-width:1280px;margin:0 auto;padding:24px clamp(20px,5vw,40px) 36px;display:flex;justify-content:space-between;gap:24px;border-top:1px solid {{ dline }};font-size:12px;color:{{ dsub }};flex-wrap:wrap">
-      <span>&copy; 2026 Eden Cemetery Company. Preserving memory and cultural continuity since 1902.</span>
-      <span style="font-style:italic;font-family:'Bricolage Grotesque',sans-serif;font-size:15px">&ldquo;History ignored is history repeated.&rdquo;</span>
+      <span>© 2026 Eden Cemetery Company. Preserving memory and cultural continuity since 1902.</span>
+      <span style="font-style:italic;font-family:'Bricolage Grotesque',sans-serif;font-size:15px">“History ignored is history repeated.”</span>
     </div>
   </footer>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{
-  &quot;$preview&quot;: {&quot;width&quot;: 1440},
-  &quot;charcoal&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;options&quot;: [&quot;#1C1B19&quot;, &quot;#4F4F42&quot;, &quot;#686858&quot;], &quot;default&quot;: &quot;#1C1B19&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Brand&quot;},
-  &quot;gold&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;options&quot;: [&quot;#EFC94C&quot;, &quot;#D9A821&quot;, &quot;#B5891A&quot;], &quot;default&quot;: &quot;#EFC94C&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Brand&quot;}
-}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;charcoal&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#524D40&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;gold&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E9AD16&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;header&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#160938&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;showFriends&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pages&quot;}}">
 class Component extends DCLogic {
-  state = { page: 'home', mob: false, videoOn: false, people: [], groups: {}, cat: 'all', dq: '', showAll: false };
+  state = { page: 'home', menuOpen: false, openPress: {}, mob: false, videoOn: false, people: [], groups: {}, cat: 'all', dq: '', showAll: false, notables: [], dirCats: [], dirCat: 'All', dirQuery: '' };
 
   loadPeople() {
-    fetch('./eden-map.html').then(r => r.text()).then(t => {
-      const grab = (k) => {
-        const i = t.indexOf('const ' + k + ' = ');
-        if (i < 0) return null;
-        const s = t.indexOf(k === 'PEOPLE' ? '[' : '{', i);
-        const e = t.indexOf(k === 'PEOPLE' ? '];' : '};', s);
-        try { return JSON.parse(t.slice(s, e + 1)); } catch (err) { return null; }
-      };
-      const people = grab('PEOPLE') || [];
-      const groups = grab('GROUPS') || {};
-      this.setState({ people, groups });
-    }).catch(() => {});
+    import('./map-data.js')
+      .then(m => this.setState({ people: m.PEOPLE || [], groups: m.GROUPS || {} }))
+      .catch(() => {});
   }
 
+  jubileeVals() {
+    const list = this.state.jubilee || [];
+    const selId = this.state.jubSel;
+    const raw = list.find(h => h.id === selId) || null;
+    const mapMatch = raw ? this.mapPersonFor(raw.name) : null;
+    const NMATCH = { still: 'William Still', catto: 'Octavius Valentine Catto', lecount: 'Caroline LeCount', anderson: 'Marian Anderson', harper: 'Frances Ellen Watkins Harper', forten: 'James Forten', whipper: 'William Whipper', fauset: 'Jessie Redmon Fauset', waring: 'Laura Wheeler Waring', blockson: 'Charles L. Blockson', perry: 'Christopher J. Perry', jones: 'Absalom Jones' };
+    const LOCAL = { still: 'assets/william-still.jpg', catto: 'assets/octavius-catto.jpg', anderson: 'assets/marian-anderson.jpg', harper: 'assets/frances-harper.jpg' };
+    const imgOf = h => { if (LOCAL[h.id]) return LOCAL[h.id]; const n = (this.state.notables || []).find(x => x.name === NMATCH[h.id]); return n && n.img ? n.img : ''; };
+    const kindsOf = h => [h.story && h.story.length ? 'Story' : null, h.letter && h.letter.length ? 'Letter' : null, h.poems && h.poems.length ? (h.poems.length > 1 ? 'Poems' : 'Poem') : null].filter(Boolean).join(' · ') || 'Introduction';
+    const pieces = list.reduce((n, h) => n + 1 + (h.story && h.story.length ? 1 : 0) + (h.letter && h.letter.length ? 1 : 0) + (h.poems ? h.poems.length : 0), 0);
+    const sel = raw ? {
+      ...raw,
+      img: imgOf(raw),
+      imgDisplay: imgOf(raw) ? 'block' : 'none',
+      datesDisplay: raw.dates ? 'inline' : 'none',
+      storyDisplay: raw.story && raw.story.length ? 'flex' : 'none',
+      letterDisplay: raw.letter && raw.letter.length ? 'flex' : 'none',
+      letter: raw.letter || [],
+      poemsDisplay: raw.poems && raw.poems.length ? 'flex' : 'none',
+      poems: (raw.poems || []).map(p => ({ ...p, text: p.lines.join('\n'), noteDisplay: p.note ? 'inline' : 'none' })),
+      mapDisplay: mapMatch ? 'inline-block' : 'none',
+      goMap: () => { this.setState({ mapFocus: mapMatch ? mapMatch.n : '' }); this.go('map'); },
+    } : null;
+    return {
+      jubList: list.map(h => ({
+        name: h.name, students: h.students, kinds: kindsOf(h),
+        img: imgOf(h), imgDisplay: imgOf(h) ? 'block' : 'none', initialsDisplay: imgOf(h) ? 'none' : 'inline', initials: h.name.replace(/^(Dr\.|G\.)\s+/, '').split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join(''),
+        bg: h.id === selId ? '#FBF6E4' : '#FFFFFF',
+        edge: h.id === selId ? '#C9A227' : 'transparent',
+        pick: () => { this.setState({ jubSel: h.id }); const el = document.querySelector('[data-screen-label="Letters to the Ancestors"] article'); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 24; window.scrollTo({ top: y, behavior: 'smooth' }); } },
+      })),
+      jubSel: sel,
+      jubHas: !!sel,
+      jubCount: String(list.length),
+      jubPieces: String(pieces),
+      jubCredit: this.state.jubCredit || '',
+    };
+  }
+
+  directoryList() {
+    const all = this.state.notables || [];
+    const cat = this.state.dirCat || 'All';
+    const q = (this.state.dirQuery || '').trim().toLowerCase();
+    const sortKey = n => {
+      const w = String(n || '').replace(/^(Bishop|Rev\.|Dr\.|Hon\.|Col\.)\s+/i, '').split(/\s+/);
+      if (w.length > 1 && /^(Family|Lodge|Jr\.?|Sr\.?)$/i.test(w[w.length - 1])) return w[w.length - 2] + ' ' + w.slice(0, -2).join(' ');
+      if (/^(Church|Association|Destitute|Mount)$/i.test(w[0])) return w.join(' ');
+      return w[w.length - 1] + ' ' + w.slice(0, -1).join(' ');
+    };
+    return all.slice().sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name))).filter(p => {
+      if (cat !== 'All' && p.type !== cat) return false;
+      if (!q) return true;
+      return (p.name + ' ' + p.bio + ' ' + p.type + ' ' + p.section).toLowerCase().indexOf(q) >= 0;
+    }).map(p => ({
+      ...p,
+      img: p.img || undefined,
+      place: p.section ? p.section + ' Section' + (p.lot ? ' \u00b7 Lot ' + p.lot : '') : '',
+      initial: (p.name.trim().split(/\s+/).filter(w => /[A-Za-z]/.test(w)).map(w => w.charAt(0)).filter((c,i,a) => i === 0 || i === a.length - 1).join('') || p.name.charAt(0)).toUpperCase(),
+      hasImg: p.img ? 'none' : 'flex',
+      imgDisplay: p.img ? 'block' : 'none',
+      linkDisplay: p.link ? 'inline-block' : 'none',
+      milDisplay: p.mil ? 'block' : 'none',
+      datesDisplay: p.dates && p.dates !== '\u2013' ? 'block' : 'none',
+      bioDisplay: p.bio ? 'block' : 'none'
+    }));
+  }
+
+  fitKidsPreview() {
+    document.querySelectorAll('[data-km-preview]').forEach(el => { const w = el.clientWidth; if (w) el.style.setProperty('--kmScale', String(w / 1100)); });
+  }
+
+  componentDidUpdate() { this.fitKidsPreview(); }
+
   componentDidMount() {
+    window.__eden = this;
+    this._onHash = () => { const k = location.hash.slice(1); if (['home','history','mission','notables','jubilee','map','walks','lots','services','friends','contact'].includes(k)) this.go(k); };
+    this._onHash(); window.addEventListener('hashchange', this._onHash);
     this.loadPeople();
-    this._mq = window.matchMedia('(max-width: 860px)');
+    this._kmRO = new ResizeObserver(() => this.fitKidsPreview()); this._kmRO.observe(document.body);
+    import('./notables-data.js')
+      .then(m => this.setState({ notables: m.NOTABLES, dirCats: m.CATEGORIES }))
+      .catch(() => {});
+    import('./jubilee-data.js')
+      .then(m => this.setState({ jubilee: m.JUBILEE || [], jubCredit: m.JUBILEE_CREDIT || '', jubSel: (m.JUBILEE && m.JUBILEE[0] ? m.JUBILEE[0].id : null) }))
+      .catch(() => {});
+    this._mq = window.matchMedia('(max-width: 1080px)');
     this._onMq = () => this.setState({ mob: this._mq.matches });
     this._mq.addEventListener('change', this._onMq);
     if (this._mq.matches) this.setState({ mob: true });
+
+    this._onImgErr = (e) => {
+      const t = e.target;
+      if (!t || t.tagName !== 'IMG' || !t.hasAttribute('data-portrait')) return;
+      t.style.display = 'none';
+      const s = t.nextElementSibling;
+      if (s) s.style.display = 'flex';
+    };
+    document.addEventListener('error', this._onImgErr, true);
+
+    this._onEsc = (e) => { if (e.key === 'Escape' && this.state.mapFull) this.setMapFull(false); };
+    document.addEventListener('keydown', this._onEsc);
+    // Hero video fades in once it can play; the aerial still stays underneath as the fallback.
+    this._onCanPlay = (e) => { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-hero-video') && !this.state.videoOn) this.setState({ videoOn: true }); };
+    document.addEventListener('canplay', this._onCanPlay, true);
+    this._heroPoll = setInterval(() => { const v = document.querySelector('video[data-hero-video]'); if (v && v.readyState >= 3 && !this.state.videoOn) this.setState({ videoOn: true }); if (this.state.videoOn) clearInterval(this._heroPoll); }, 500);
+    // The embedded grounds map reports its content height so the frame fits it with no inner scrolling.
+    this._onMapMsg = (e) => {
+      const h = e.data && e.data.edenMapHeight; if (!h) return;
+      const f = document.querySelector('iframe[title="Eden Cemetery interactive grounds map"]'); if (!f) return;
+      f.style.height = h + 'px'; f.parentElement.style.height = 'auto';
+    };
+    window.addEventListener('message', this._onMapMsg);
   }
 
   componentWillUnmount() {
+    if (this._kmRO) this._kmRO.disconnect();
     if (this._mq) this._mq.removeEventListener('change', this._onMq);
+    if (this._onImgErr) document.removeEventListener('error', this._onImgErr, true);
+    if (this._onEsc) document.removeEventListener('keydown', this._onEsc);
+    if (this._onCanPlay) document.removeEventListener('canplay', this._onCanPlay, true);
+    if (this._heroPoll) clearInterval(this._heroPoll);
+    if (this._onMapMsg) window.removeEventListener('message', this._onMapMsg);
+  }
+
+  /* The preview and most embeds block the Fullscreen API, so "expand" pins the map
+     container to the viewport instead - same effect, works everywhere. */
+  setMapFull(full) {
+    const el = this._mapBox;
+    if (el) {
+      const s = el.style;
+      if (full) {
+        s.position = 'fixed'; s.top = '0'; s.left = '0'; s.right = '0'; s.bottom = '0';
+        s.width = '100%'; s.height = '100%'; s.zIndex = '9999'; s.padding = '0'; s.border = '0';
+      } else {
+        s.position = ''; s.top = ''; s.left = ''; s.right = ''; s.bottom = '';
+        s.width = ''; s.zIndex = ''; s.padding = '12px'; s.border = '1px solid #DDDAD0';
+        s.height = 'clamp(520px,90vh,760px)';
+      }
+    }
+    document.body.style.overflow = full ? 'hidden' : '';
+    this.setState({ mapFull: full });
+  }
+
+  mapPersonFor(name) {
+    const w = String(name || '').replace(/^(Dr\.|Rev\.|Bishop|G\.)\s+/, '').split(/\s+/).filter(x => /^[A-Za-z]/.test(x)).map(x => x.toLowerCase());
+    if (w.length < 2) return null;
+    const first = w[0], last = w[w.length - 1];
+    return (this.state.people || []).find(p => { const n = String(p.n || '').toLowerCase().replace(/^(dr\.|rev\.|bishop|hon\.|col\.)\s+/, ''); const t = n.split(/\s+/); return t[0] === first && t[t.length - 1] === last; }) || null;
   }
 
   go(page) {
+    if (this.state.menuOpen) this.setState({ menuOpen: false });
+    if (page !== 'map' && this.state.mapFocus) this.setState({ mapFocus: '' });
     this.setState({ page });
     window.scrollTo(0, 0);
   }
 
   renderVals() {
     const page = this.state.page;
-    const gold = this.props.gold ?? '#EFC94C';
-    const charcoal = this.props.charcoal ?? '#1C1B19';
+    const gold = this.props.gold ?? '#E9AD16';
+    const charcoal = this.props.charcoal ?? '#524D40';
+    const headerBg = this.props.header ?? '#160938';
 
     // Derived shades for each charcoal option
     const shades = {
       '#686858': { darker: '#585849', line: '#7C7C6A', mute: '#E2E0D0', sub: '#C4C2AE' },
       '#4F4F42': { darker: '#424237', line: '#666655', mute: '#D4D2BF', sub: '#B2B09C' },
+      '#3C3A32': { darker: '#302E28', line: '#54514A', mute: '#D2CFC5', sub: '#A8A497' },
+      '#302E28': { darker: '#26241F', line: '#48463F', mute: '#D0CDC3', sub: '#A19D90' },
+      '#26241F': { darker: '#1C1B19', line: '#3F3D36', mute: '#CFCCC4', sub: '#9C988C' },
       '#1C1B19': { darker: '#131211', line: '#3A3833', mute: '#CFCCC4', sub: '#99968E' },
     };
-    const s = shades[charcoal] || shades['#686858'];
+    // Accent + charcoal families are derived from the two picked colors so any swatch works site-wide.
+    const hx = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const toHex = (r, g, b) => '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+    const mix = (a, b, t) => { const A = hx(a), B = hx(b); return toHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); };
+    const lum = (h) => { const [r, g, b] = hx(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const goldL = lum(gold);
+    const goldHi = goldL > 0.5 ? gold : mix(gold, '#FFFFFF', 0.28);
+    let goldInk = gold; while (lum(goldInk) > 0.2) goldInk = mix(goldInk, '#000000', 0.12);
+    const goldText = goldL < 0.3 ? '#F6F4EA' : mix(gold, '#000000', 0.78);
+    const sAuto = { darker: mix(charcoal, '#000000', 0.28), line: mix(charcoal, '#FFFFFF', 0.13), mute: '#CFCCC4', sub: mix(charcoal, '#FFFFFF', 0.5) };
+    const s = shades[charcoal] || sAuto;
 
+    const sortKey = n => {
+      const w = String(n || '').replace(/^(Bishop|Rev\.|Dr\.|Hon\.|Col\.)\s+/i, '').split(/\s+/);
+      if (w.length > 1 && /^(Family|Lodge|Jr\.?|Sr\.?)$/i.test(w[w.length - 1])) return w[w.length - 2] + ' ' + w.slice(0, -2).join(' ');
+      if (/^(Church|Association|Destitute|Mount)$/i.test(w[0])) return w.join(' ');
+      return w[w.length - 1] + ' ' + w.slice(0, -1).join(' ');
+    };
     const dq = this.state.dq.trim().toLowerCase();
     const dirFiltered = this.state.people
       .filter(p => this.state.cat === 'all' || p.g === this.state.cat)
       .filter(p => !dq || (p.n || '').toLowerCase().includes(dq) || (p.bio || '').toLowerCase().includes(dq) || (p.sec || '').toLowerCase().includes(dq))
-      .sort((a, b) => (a.n || '').localeCompare(b.n || ''));
+      .sort((a, b) => sortKey(a.n).localeCompare(sortKey(b.n)) || (a.n || '').localeCompare(b.n || ''));
     const dirShown = this.state.showAll ? dirFiltered : dirFiltered.slice(0, 24);
+
+    const friendsOn = this.props.showFriends !== false;
+    const PRESS = [
+      {
+        date: 'Wednesday, August 13, 1902 \u00b7 Delaware County Daily Times, Chester PA, page 1',
+        head: 'Collingdale Has More Race Troubles',
+        sub: 'Town Council Has No Use for a Colored Funeral \u00b7 No African Need Apply',
+        paras: [
+          'Efforts to Use a Tract of Ground in the Borough as a Negro Cemetery Blocked by the Local Lawmakers, Who Pass an Ordinance and Hold Up a Funeral Procession.',
+          'Collingdale borough and the colored people of that section are again at war, this time over a ghastly subject. Not long ago the colored denizens of the place bought a section of the Thomas Bartram place and made preparations for a burial ground. They made application for a charter incorporating the Eden cemetery and Judge Johnson granted the document on July 26.',
+          'In the meantime the Town Council, on July 23, passed an ordinance prohibiting any cemetery within the borough limits, much to the chagrin and disappointment of the other side. Little was said about the matter, however, but yesterday the test came. A full fledged funeral arrived at the grounds, but it was met by a special watchman stationed by the borough officials, and he held up the procession by virtue of the statue which had been passed.',
+          'Finding that the officer was determined, efforts were made to locate someone of the authorities, while the mourners and hearse containing the body stood in one part of the cemetery. It is understood that a lawyer has been engaged by the colored parties interested. Another effort will be made today to bury the remains.',
+        ],
+      },
+      {
+        date: 'Thursday, August 14, 1902 \u00b7 Delaware County Times, Chester PA, page 3',
+        head: 'Asbury Wants to Get Into His Eden',
+        sub: 'Another Chapter in the Collingdale Cemetery Case \u00b7 Suit for Alleged Trespass',
+        paras: [
+          'President of the Colored Burial Ground Begins Action Against J. W. Simpson Because Interment Was Refused to the Body of a Colored Man in a Cemetery Chartered by the Court.',
+          'John C. Asbury, colored, who claims the distinction of being president of the Eden Cemetery Company, of Collingdale, appeared in Media yesterday afternoon, and before Justice G. Leiper Green swore out a warrant for criminal trespass against J. W. Simpson, of Collingdale, for encroaching on the grounds of the Company and forbidding the burial of a Mrs. Cromwell on Tuesday.',
+          'The plaintiff sets forth that he was elected president of the Eden Cemetery Company, which was chartered by the Court last month. It appears, as stated by the Times yesterday, that Council passed an ordinance prohibiting a part of the borough to be used for burying purposes. The case will likely reach the Court and will be interesting. Mr. Simpson will be given a hearing, probably today.',
+        ],
+      },
+      {
+        date: 'Thursday, August 14, 1902 \u00b7 Delaware County Daily Times, Chester PA, page 4',
+        head: 'The Collingdale Case',
+        sub: 'The borough answers its critics',
+        paras: [
+          'It looks very much as though the borough of Collingdale had won its fight against the colored camp meetings, as the head and front of the colored campers has been endeavoring to find another convenient grove where he could pitch tents and go on with the services.',
+          'But a new phase of the war has developed and that of a very peculiar character. The borough Council, hearing that the land had been bought for uses as a colored cemetery hastily passed an ordinance prohibiting the interment of any bodies within the borough limits, as the Council had the right to do as a health measure; and though a colored funeral entered the grounds this week, sepulchre was denied in the plot of the ground and once more the authorities outwitted the colored man.',
+          'To people at a distance from the scene, all this seems to be an unnecessary proceeding, but the citizens of Collingdale are not fighting the colored people. They found objectionable features in the camp meeting held by the colored people of Chester and other parts of the county, and they had a right to rebel. As a matter of fact some of the Chester preachers who were associated with the Collingdale movement in the start, withdrew because they could not countenance the methods used at the camp.',
+          'As to the refusal to permit the interment of bodies within the borough limits, that applies to cemetery corporations composed of both white and colored people and it is a wise thing to have the place of burial as far from the town as possible, a fact recognized by the lawmakers of the State.',
+        ],
+      },
+      {
+        date: 'Friday, August 15, 1902 \u00b7 Delaware County Daily Times, Chester PA, page 1',
+        head: 'Lawyers Dispute Over Burial Rights',
+        sub: 'Body of Colored Woman Finally Interred at Collingdale \u00b7 Unburied for Many Hours',
+        paras: [
+          'Remains Lie in a Shed for a Day and a Half While Attorneys Argue Over the Case. Compromise is Reached Pending Decision of the Court and Lawyers Officiate as Pall Bearers.',
+          'For hours the lawyers fought over the interment of the body of Mrs. C. M. Cromwell in the proposed colored cemetery in Collingdale. Those participating in the forensic battle were Harry Schelser, solicitor for Collingdale; Morton Z. Paul, solicitor for Eden Cemetery, and Frank B. Rhodes. Towards evening they compromised by allowing the body to be interred under protest.',
+          'In the meantime the body had been in the stable shed of Mt. Zion Cemetery for thirty-six hours. The sun was fast sinking below the horizon and the birds were singing vespers when six stalwart men could be seen carrying a casket and proceeding towards the proposed Cemetery. The pall bearers were Harry Schelser, Frank B. Rhodes and Morton Z. Paul, attorneys; James Kelley and John Pierce, constables, and \u2019Squire William Simpson.',
+          'Arriving at the grave, which had been dug the day before, \u2019Squire Simpson, who is an old hand in the cemetery business, superintended the work of lowering the body into the grave. Then Lawyers Rhodes and Paul grasped long handle shovels and proceeded to fill in the grave. The grim humor at Ophelia\u2019s grave was nothing to what it was at this burial. The lawyers will try their wits before Judge Johnson to test the legality of the question at issue.',
+        ],
+      },
+      {
+        date: 'Monday, August 18, 1902 \u00b7 Delaware County Daily Times, Chester PA, page 1',
+        head: 'A Liberal Offer',
+        sub: 'Eden Cemetery Promoters Make a Proposition to Collingdale Officials',
+        paras: [
+          'The promoters of Eden Cemetery have waited on the officials of Collingdale and proposed to them if all opposition was withdrawn to give $1000 toward fixing Springfield road. They will also remove from Philadelphia a cemetery that has been condemned, four thousand bodies, paying the usual fee for interment, $1.00 for each body. The proposition has not been accepted.',
+        ],
+      },
+      {
+        date: 'Friday, August 22, 1902 \u00b7 Delaware County Daily Times, Chester PA, page 1',
+        head: 'A Startling Query',
+        sub: 'President Asbury Addresses a Collingdale Town Meeting',
+        warn: true,
+        paras: [
+          'The headline as printed read: \u201cPresident Asbury Wants to Know if Collingdale Wants Dead Niggers or Live Ones.\u201d',
+          '\u201cWhich would you rather have \u2014 a dead nigger, or a live one?\u201d',
+          'This was the final sentence of President Asbury in his peroration the other night in a speech before a town meeting of Collingdale citizens, relative to the location of the Eden Cemetery within the borough limits. It is believed this will clinch the matter in the company\u2019s favor. The question was argued by Morton Z. Paul, the solicitor for the cemetery company. President Asbury says if they cannot have the cemetery, they will sell the lots to colored people. He then asked his startling question.',
+          'Litigation continued through December 1902. The next burial was held on December 12, 1902.',
+        ],
+      },
+    ];
 
     const navC = (p) => (page === p ? gold : '#EDEBDD');
     const mob = this.state.mob;
 
     return {
-      isHome: page === 'home',
+      isHome: page === 'home' || (page === 'friends' && !friendsOn),
       isHistory: page === 'history',
       isNotables: page === 'notables',
+      isJubilee: page === 'jubilee',
+      ...this.jubileeVals(),
       isMap: page === 'map',
-      isFriends: page === 'friends',
+      mapSrc: './eden-map.html?embed=1' + (this.state.mapFocus ? '&name=' + encodeURIComponent(this.state.mapFocus) : ''),
+      isWalks: page === 'walks',
+      goWalks: () => this.go('walks'),
+      navWalksC: navC('walks'),
+      isLots: page === 'lots',
+      goLots: () => this.go('lots'),
+      navLotsC: navC('lots'),
+      showFriends: friendsOn,
+      friendsDisplay: friendsOn ? 'inline-block' : 'none',
+      isFriends: friendsOn && page === 'friends',
+      isServices: page === 'services',
+      isMission: page === 'mission',
+      goMission: () => this.go('mission'),
+      navMissionC: navC('mission'),
+      values: [
+        { title: 'Dignity', text: 'We honor every individual interred at Eden through respectful burial practices, careful recordkeeping, and preservation of memory.' },
+        { title: 'Stewardship', text: 'We accept responsibility for the long-term care of Eden\u2019s land, structures, records, and history as caretakers for future generations.' },
+        { title: 'Integrity', text: 'We commit to accuracy, transparency, and ethical practices in governance, documentation, and decision-making.' },
+        { title: 'Preservation', text: 'We actively protect Eden\u2019s physical and archival assets to prevent loss, deterioration, or erasure of African American history.' },
+        { title: 'Accountability', text: 'We hold ourselves responsible to families, descendants, the community, and future generations through sound policies, planning, and oversight.' },
+        { title: 'Intergenerational Responsibility', text: 'We make decisions today with an understanding that Eden must endure beyond current leadership, resources, and circumstances.' },
+        { title: 'Community Trust', text: 'We recognize Eden as a sacred community institution and commit to earning and maintaining public trust through service, respect, and care.' },
+      ],
+      staff: [
+        ['General Manager', 'Coy C. Vickers, Jr.', 'cvickers@edencemetery.org'],
+        ['Director of Family Services', 'Karen Wharton', 'kwharton@edencemetery.org'],
+        ['Director of Administration and Finance', 'Lorraine Medley', 'lmedley@edencemetery.org'],
+        ['Administrative Assistant', 'Tracey L. Smith', 'tsmith@edencemetery.org'],
+        ['Office Assistant', 'Karen Hines', 'khines@edencemetery.org'],
+        ['Grounds Superintendent', 'Hakeem Thomas', 'hthomas@edencemetery.org'],
+        ['Site Supervisor', 'Ronald Johnson', 'rjohnson@edencemetery.org'],
+        ['Researcher', 'Wilda Hayward', 'whayward@edencemetery.org'],
+      ].map(([role, name, email]) => ({ role, name, email, mailto: 'mailto:' + email })),
+      board: [
+        { role: 'President / Chair', name: 'Rev. Dr. J. Wendall Mapson, Jr.', lead: true },
+        { role: 'Secretary \u00b7 Treasurer (Acting)', name: 'JoAnn Warren-Waters', lead: true },
+        { role: 'Member', name: 'Sidney M. Cobb, Jr.' },
+        { role: 'Member', name: 'Herbert M. Edwards' },
+        { role: 'Member', name: 'Wilda Hayward' },
+        { role: 'Member', name: 'Dr. Craig Stutman' },
+        { role: 'Member', name: 'Michelle Thornhill' },
+        { role: 'Member', name: 'Coy C. Vickers, Jr.' },
+        { role: 'Member', name: 'Richard White' },
+      ].map(b => ({ ...b,
+        initials: b.name.replace(/^(Rev\. |Dr\. )+/, '').replace(/,.*$/, '').split(/\s+/).filter(w => w.length > 2 && !/\.$/.test(w)).map(w => w[0]).filter((_, i, arr) => i === 0 || i === arr.length - 1).join(''),
+        bg: b.lead ? charcoal : '#FFFFFF', fg: b.lead ? '#F6F4EA' : '#1B1712', line: b.lead ? charcoal : '#DDDAD0', accent: b.lead ? gold : goldInk })),
+      isContact: page === 'contact',
+      goServices: () => this.go('services'),
+      goContact: () => this.go('contact'),
+      navServicesC: navC('services'),
+      navContactC: navC('contact'),
+      navDeskDisplay: mob ? 'none' : 'flex',
+      navMobDisplay: mob ? 'inline-flex' : 'none',
+      navPanelDisplay: mob && this.state.menuOpen ? 'flex' : 'none',
+      friendsMobDisplay: friendsOn ? 'block' : 'none',
+      menuOpen: this.state.menuOpen,
+      menuText: this.state.menuOpen ? 'Close' : 'Menu',
+      menuLabel: this.state.menuOpen ? 'Close menu' : 'Open menu',
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      gContact: mob ? '1fr' : 'repeat(2,minmax(0,1fr))',
+      gField: mob ? '1fr' : 'repeat(2,minmax(0,1fr))',
+      contactTopics: ['Burial options', 'Memorials and headstones', 'Pre-need arrangements', 'Locating a grave', 'Research request', 'Tours and visits', 'Supporting Eden', 'Something else'],
+      contactDetails: [
+        { label: 'Address', value: '1434 Springfield Road, Collingdale, Pennsylvania 19023' },
+        { label: 'Telephone', value: '610-583-8737' },
+        { label: 'Fax', value: '610-586-0843' },
+        { label: 'Email', value: 'info@edencemetery.org' },
+        { label: 'Grounds open', value: 'Every day, 8:30 a.m. – 4:30 p.m.' },
+        { label: 'Office hours', value: 'Monday–Friday, 10:00 a.m. – 3:00 p.m. Closed weekends.' },
+      ],
+      submitContact: (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const v = (n) => (f.elements[n] && f.elements[n].value ? f.elements[n].value : '');
+        const body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nPhone: ' + v('phone') +
+          '\nRegarding: ' + v('topic') + '\n\n' + v('message');
+        window.location.href = 'mailto:info@edencemetery.org?subject=' +
+          encodeURIComponent('Website enquiry — ' + (v('topic') || 'General')) +
+          '&body=' + encodeURIComponent(body);
+      },
       goHome: () => this.go('home'),
       goHistory: () => this.go('history'),
       goNotables: () => this.go('notables'),
+      goJubilee: () => this.go('jubilee'),
+      navJubileeC: navC('jubilee'),
       goMap: () => this.go('map'),
       goFriends: () => this.go('friends'),
       navHomeC: navC('home'),
@@ -619,14 +1547,15 @@ class Component extends DCLogic {
       navMapC: navC('map'),
       navFriendsC: navC('friends'),
 
-      gold,
+      gold, goldHi, goldInk, goldText,
       dark: charcoal,
+      headerBg,
       darker: s.darker,
       dline: s.line,
       dmute: s.mute,
       dsub: s.sub,
 
-      dirCats: [{ k: 'all', label: 'All Residents', color: '#8A6D12' }].concat(
+      dirCats: [{ k: 'all', label: 'All Residents', color: goldInk }].concat(
         Object.keys(this.state.groups).map(k => ({ k, label: this.state.groups[k][0], color: this.state.groups[k][1] }))
       ).map(c => ({
         ...c,
@@ -635,10 +1564,16 @@ class Component extends DCLogic {
         bd: this.state.cat === c.k ? c.color : '#DDDAD0',
         click: () => this.setState({ cat: c.k, showAll: false }),
       })),
+      mapBoxRef: (el) => { this._mapBox = el; },
+      mapFullLabel: this.state.mapFull ? 'Exit full screen' : 'Expand map',
+      mapExitDisplay: this.state.mapFull ? 'inline-block' : 'none',
+      toggleMapFull: () => this.setMapFull(!this.state.mapFull),
+
       dirPeople: dirShown.map(p => ({
         key: String(p.id),
         n: p.n,
-        d: p.d || '—',
+        d: /^[-–—]?$/.test((p.d || '').trim()) ? '' : p.d,
+        dDisplay: /^[-–—]?$/.test((p.d || '').trim()) ? 'none' : 'block',
         cat: (this.state.groups[p.g] || ['—', '#6E6759'])[0],
         catColor: (this.state.groups[p.g] || ['—', '#6E6759'])[1],
         plot: p.sec ? (p.sec + ' Section' + (p.lot ? ' · Lot ' + p.lot : '')) : 'Section unrecorded',
@@ -656,12 +1591,13 @@ class Component extends DCLogic {
       dirShowAll: () => this.setState({ showAll: true }),
       dirSearch: (e) => this.setState({ dq: e.target.value, showAll: false }),
       dirQ: this.state.dq,
-      gDir: mob ? '1fr' : 'repeat(auto-fill,minmax(300px,1fr))',
-      gStats: mob ? '1fr 1fr' : 'repeat(4,1fr)',
-      gWhy: mob ? '1fr' : '0.9fr 1.1fr',
-      gCards: mob ? '1fr' : 'repeat(3,1fr)',
-      gHalf: mob ? '1fr' : '1fr 1fr',
-      gHist: mob ? '1fr' : '1.2fr 0.8fr',
+      gDir: mob ? '1fr' : 'repeat(auto-fill,minmax(min(300px,100%),1fr))',
+      gStats: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      gWhy: mob ? '1fr' : 'minmax(0,0.9fr) minmax(0,1.1fr)',
+      gCards: mob ? '1fr' : 'repeat(3,minmax(0,1fr))',
+      gFounders: mob ? 'repeat(2,minmax(0,1fr))' : 'repeat(5,minmax(0,1fr))',
+      gHalf: mob ? '1fr' : 'repeat(2,minmax(0,1fr))',
+      gHist: mob ? '1fr' : 'minmax(0,1.2fr) minmax(0,0.8fr)',
       gMap: mob ? '1fr' : '2.2fr 1fr',
       gFoot: mob ? '1fr' : '1.4fr 1fr 1fr 1fr',
       heroVideoOpacity: this.state.videoOn ? 1 : 0,
@@ -684,12 +1620,67 @@ class Component extends DCLogic {
       ],
 
       homeNotables: [
-        { name: 'Marian Anderson', era: '1897 – 1993', tag: 'Musicians & Performers', img: 'assets/marian-anderson.jpg',
+        { name: 'Marian Anderson', era: '1897 – 1993', tag: 'Musicians & Performers', img: 'assets/marian-anderson.jpg', zoom: 'cover', pos: 'center 20%', bg: '#EEEEEE',
           blurb: 'The contralto whose 1939 Lincoln Memorial concert became a landmark of the civil rights movement.' },
-        { name: 'Octavius V. Catto', era: '1839 – 1871', tag: 'Civic Leaders', img: 'assets/octavius-catto.jpg',
+        { name: 'Octavius V. Catto', era: '1839 – 1871', tag: 'Civic Leaders', img: 'assets/octavius-catto.jpg', zoom: 'cover', pos: 'center 7%', bg: charcoal,
           blurb: 'Educator and voting-rights martyr, assassinated on Election Day 1871 — a century before Selma.' },
-        { name: 'William Still', era: '1821 – 1902', tag: 'Abolitionists', img: 'assets/william-still.jpg',
+        { name: 'William Still', era: '1821 – 1902', tag: 'Abolitionists', img: 'assets/william-still-portrait.jpg', zoom: 'cover', pos: 'center 2%', bg: '#E9E7E1',
           blurb: 'The Father of the Underground Railroad, who documented every freedom seeker he helped escape.' },
+      ],
+
+      foundingFacts: [
+        { stat: 'July 26, 1902', label: 'Charter granted to the Eden Cemetery Company by Judge Johnson.' },
+        { stat: 'July 23, 1902', label: 'Three days earlier, Collingdale council passed an ordinance banning any cemetery in the borough.' },
+        { stat: '36 hours', label: 'The length of time Celestine Cromwell\u2019s body waited while attorneys argued over her burial.' },
+        { stat: '53 acres', label: 'Purchased from the Bartram farm in Delaware County, beyond the reach of Philadelphia\u2019s ordinances.' },
+      ],
+
+      pressRecord: PRESS.map((p, idx) => ({
+        date: p.date,
+        head: p.head,
+        sub: p.sub,
+        paras: p.paras,
+        warnDisplay: p.warn ? 'inline-block' : 'none',
+        bodyDisplay: this.state.openPress[idx] ? 'flex' : 'none',
+        toggleLabel: this.state.openPress[idx] ? 'Close' : 'Read the full transcription',
+        toggle: () => this.setState(s => ({ openPress: Object.assign({}, s.openPress, { [idx]: !s.openPress[idx] }) })),
+      })),
+
+      founders: [
+        { name: 'John C. Asbury', years: '1862 \u2013 1941', role: 'First president' },
+        { name: 'Jerome Bacon', years: '1857 \u2013 1913', role: '' },
+        { name: 'Charles W. Jones', years: '1859 \u2013 unknown', role: '' },
+        { name: 'Martin J. Lehmann', years: '1859 \u2013 1924', role: '' },
+        { name: 'Daniel W. Parvis', years: '1839 \u2013 1923', role: '' },
+      ].map(x => ({ ...x, roleDisplay: x.role ? 'inline-block' : 'none' })),
+
+      serviceGroups: [
+        { title: 'Burial and cremation options', items: [
+          'In-ground burial — single, double, and triple depth graves',
+          'Family estate plots — three double or triple depth graves',
+          'In-ground inurnment of cremated remains',
+        ] },
+        { title: 'Pre-need installment plans', items: [
+          '12-, 24-, and 36-month plans available',
+          '0% interest on monthly plans',
+          'Arrangements made in advance, at today\u2019s cost',
+        ] },
+        { title: 'Other services', items: [
+          'Disinterment',
+          'Duplicate certificate or deed',
+          'Flower placement — seasonal bouquets, three times a year',
+          'Foundations for Veterans Administration issued headstones',
+          'Tent and chairs for graveside services',
+        ] },
+      ],
+
+      memorialTypes: [
+        { title: 'Monuments', slot: 'mem-monuments', ph: 'Monument', img: 'assets/memorial-monuments.png',
+          blurb: 'A range of designs, colors, and sizes, with prices to fit every budget. In-home consultations available.' },
+        { title: 'Headstones', slot: 'mem-headstones', ph: 'Headstone', img: 'assets/memorial-headstones.png',
+          blurb: 'Flat, beveled, slanted in two sizes, slanted with base, and uprights in two sizes.' },
+        { title: 'Custom designs', slot: 'mem-custom', ph: 'Custom memorial', img: 'assets/memorial-custom.png',
+          blurb: 'Etchings, porcelain photographs, inscriptions, bronze plaques, artwork, additional lettering, and colored granite.' },
       ],
 
       categories: [
@@ -697,6 +1688,22 @@ class Component extends DCLogic {
         'Clergy & Faith Builders', 'Writers & Poets', 'Medicine & Science',
         'Architects & Builders', 'Military Service',
       ],
+
+      ndCats: ['All'].concat(this.state.dirCats || []).map(c => {
+        const on = c === (this.state.dirCat || 'All');
+        return {
+          label: c,
+          bg: on ? '#1C1B19' : '#FFFFFF',
+          fg: on ? goldHi : '#4A4438',
+          bd: on ? '#1C1B19' : '#DDDAD0',
+          pick: () => this.setState({ dirCat: c })
+        };
+      }),
+      ndList: this.directoryList(),
+      ndCount: String(this.directoryList().length),
+      ndTotal: String((this.state.notables || []).length),
+      ndQuery: this.state.dirQuery || '',
+      setNdQuery: (e) => this.setState({ dirQuery: e.target.value }),
 
       moreNotables: [
         { name: 'William Still', era: '1821 – 1902', tag: 'Abolitionists', slot: 'still-grave', ph: 'William Still grave photo', src: 'assets/william-still.jpg',
@@ -708,11 +1715,11 @@ class Component extends DCLogic {
       ],
 
       accomplishments: [
-        { when: 'Spring 2026', title: 'New tour fleet', slot: 'acc-carts', ph: 'Golf cart tours photo',
+        { when: 'Spring 2026', title: 'New tour fleet', slot: 'acc-carts', ph: 'Golf carts',
           blurb: 'Friends funding purchased golf carts for guided tours, opening Eden\u2019s 53 acres to elders and visitors of all mobilities.' },
-        { when: 'Ongoing', title: 'Beautification project', slot: 'acc-beauty', ph: 'Beautification project photo',
+        { when: 'Ongoing', title: 'Beautification project', slot: 'acc-beauty', ph: 'Beautification',
           blurb: 'Volunteer days and professional grounds care restoring plantings, pathways, and monuments across the historic sections.' },
-        { when: 'This year', title: 'The Governor\u2019s visit', slot: 'acc-governor', ph: 'Governor visit photo',
+        { when: 'This year', title: 'The Governor\u2019s visit', slot: 'acc-governor', ph: 'Governor visit',
           blurb: 'Pennsylvania\u2019s Governor walked Eden\u2019s grounds — statewide recognition of Eden\u2019s place in American history.' },
       ],
     };

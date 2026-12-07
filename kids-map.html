@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<style>
+  html,body{margin:0;padding:0;}
+  body{font-family:'Instrument Sans',sans-serif;color:#1B1712;}
+  a{color:#A88A22;text-decoration:none;}
+  a:hover{color:#E9AD16;}
+  *{box-sizing:border-box;}
+  doc-page:not(:defined){visibility:hidden}
+  @media print{.noprint{display:none!important}}
+  body.embed .noprint{display:none!important}
+.sh{background:#050400;border-bottom:1px solid #3F3D36;font-family:'Instrument Sans',sans-serif;position:relative;z-index:1200}
+.sh-in{max-width:1280px;margin:0 auto;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;min-height:88px;gap:14px 32px}
+.sh-logo{flex:0 0 auto;display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.sh-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(23px,4vw,30px);letter-spacing:.04em;color:#F6F4EA}
+.sh-name b{color:#E9AD16;font-weight:600}
+.sh-tag{white-space:nowrap;font-size:10.5px;letter-spacing:.32em;color:#9C988C;margin-top:5px;text-transform:uppercase}
+@media(max-width:640px){.sh-tag{white-space:normal;font-size:9.5px;letter-spacing:.22em;line-height:1.5;max-width:22ch}}
+@media(max-width:400px){.sh-tag{font-size:9px;letter-spacing:.18em}.sh-name{font-size:22px}}
+.sh-nav{display:flex;align-items:center;gap:12px clamp(14px,2.5vw,34px);flex-wrap:wrap}
+.sh-nav a,.sh-mnav a{white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:.06em;color:#CFCCC4;text-decoration:none}
+.sh-nav a:hover,.sh-mnav a:hover,.sh a.on{color:#E9AD16}
+.sh a.sh-cta{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#33301F;background:#E9AD16;padding:12px 22px}
+.sh a.sh-cta:hover{background:#E9AD16;color:#33301F}
+.sh-menu{display:none}
+.sh-menu summary{list-style:none;display:inline-flex;align-items:center;gap:10px;border:1px solid #3F3D36;color:#F6F4EA;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;cursor:pointer;min-height:44px}
+.sh-menu summary::-webkit-details-marker{display:none}
+.sh-menu summary i{display:flex;flex-direction:column;gap:4px;width:18px}.sh-menu summary i:before,.sh-menu summary i:after,.sh-menu summary i b{content:"";height:2px;background:currentColor;display:block}
+.sh-mnav{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;padding:6px clamp(16px,4vw,40px) 24px;background:#1C1B19;border-top:1px solid #3F3D36}
+.sh-mnav a{font-size:17px;letter-spacing:.04em;padding:14px 0;border-bottom:1px solid #3F3D36}
+.sh-mnav a.sh-cta{margin-top:10px;padding:16px 22px;border:0}
+@media(max-width:1080px){.sh-nav{display:none}.sh-menu{display:block}}
+.sf{background:#1C1B19;color:#CFCCC4;border-top:1px solid #3F3D36;font-family:'Instrument Sans',sans-serif}
+.sf-in{max-width:1280px;margin:0 auto;padding:clamp(44px,7vw,72px) clamp(20px,5vw,40px) 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px 48px}
+.sf-col{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.sf-col:first-child{gap:16px}
+.sf h4{margin:0;font-weight:400;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#E9AD16}
+.sf a{color:#CFCCC4;text-decoration:none}.sf a:hover{color:#E9AD16}
+.sf-bar{max-width:1280px;margin:0 auto;padding:24px clamp(20px,5vw,40px) 36px;display:flex;justify-content:space-between;gap:24px;border-top:1px solid #3F3D36;font-size:12px;color:#9C988C;flex-wrap:wrap}
+@media(max-width:1080px){.sf-in{grid-template-columns:1fr}}
+@media print{.sh,.sf{display:none!important}}
+/* Phones: the 11in sheet is scaled down to the screen width (screen only; print stays true size). */
+#sheetfit{--s:1;overflow:hidden}
+@media screen{#sheetfit doc-page{display:block;width:max-content;min-width:11in;transform:scale(var(--s));transform-origin:top left}}
+</style>
+<script>
+if(new URLSearchParams(location.search).has('embed'))document.documentElement.addEventListener('DOMContentLoaded',()=>{},{once:true}),document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('embed'));
+(function(){
+  function fit(){
+    var w=document.getElementById('sheetfit'); if(!w)return;
+    var d=w.querySelector('doc-page'); if(!d)return;
+    var natural=d.offsetWidth, avail=w.clientWidth, s=Math.min(1,avail/natural);
+    w.style.setProperty('--s',s.toFixed(4));
+    d.style.marginLeft=Math.max(0,(avail-natural*s)/2)+'px';
+    w.style.height=s<1?(d.offsetHeight*s)+'px':'';
+  }
+  window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  window.addEventListener('beforeprint',function(){var w=document.getElementById('sheetfit');if(w){w.style.height='';}});
+  window.addEventListener('afterprint',fit);
+  var t=setInterval(function(){fit(); if(document.readyState==='complete'&&document.getElementById('sheetfit'))clearInterval(t);},300);
+  setTimeout(fit,1500); setTimeout(fit,4000);
+})();
+</script>
+</helmet>
+<header class="sh noprint"><div class="sh-in"><a class="sh-logo" href="./index.html"><span class="sh-name">EDEN <b>CEMETERY</b></span><span class="sh-tag">Historic · Est. 1902 · Collingdale, PA</span></a><nav class="sh-nav"><a href="./index.html#home">Home</a><a href="./index.html#history">History</a><a href="./index.html#mission">Mission &amp; Staff</a><a href="./index.html#notables">Notable Residents</a><a href="./index.html#jubilee" class="on">For Kids</a><a href="./index.html#map">Map &amp; Tours</a><a href="./index.html#lots">Find a Lot</a><a href="./index.html#services">Cemetery Services</a><a href="./index.html#friends">Friends of Eden</a><a class="sh-cta" href="./index.html#contact">Contact Us</a></nav><details class="sh-menu"><summary><i><b></b></i><span>Menu</span></summary><nav class="sh-mnav"><a href="./index.html#home">Home</a><a href="./index.html#history">History</a><a href="./index.html#mission">Mission &amp; Staff</a><a href="./index.html#notables">Notable Residents</a><a href="./index.html#jubilee" class="on">For Kids</a><a href="./index.html#map">Map &amp; Tours</a><a href="./index.html#lots">Find a Lot</a><a href="./index.html#services">Cemetery Services</a><a href="./index.html#friends">Friends of Eden</a><a class="sh-cta" href="./index.html#contact">Contact Us</a></nav></details></div></header><div class="noprint" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px clamp(16px,4vw,40px) 0;background:#f5f5f4"><a href="./index.html#jubilee" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:#1B1712;color:#EFC94C;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;min-height:44px;box-shadow:0 2px 8px rgba(0,0,0,.25)">&larr; Back to For Kids</a><a class="noprint" href="./Eden%20Kids%20Map.pdf" download style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:#EFC94C;color:#1B1712;border:0;cursor:pointer;text-decoration:none;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;min-height:44px;box-shadow:0 2px 8px rgba(0,0,0,.25)">Download PDF &darr;</a></div>
+<div id="sheetfit">
+<doc-page orientation="landscape" size="letter">
+  <section class="page" id="p1" data-screen-label="Kids Map" style="background:#FFFFFF;padding:0.38in 0.45in 0.36in;display:grid;grid-template-columns:5.85in minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:0.32in;row-gap:0.16in;font-size:9pt;line-height:1.4">
+
+    <div style="grid-column:1 / -1;display:flex;align-items:flex-end;justify-content:space-between;gap:0.3in;background:#FFD23F;padding:0.1in 0.2in 0.1in;border-radius:6px">
+      <div style="display:flex;flex-direction:column;gap:0.05in">
+        <span style="font-size:8pt;letter-spacing:0.28em;text-transform:uppercase;color:#1B1712;font-weight:700">Eden Cemetery · For Kids</span>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:28pt;line-height:1;letter-spacing:-0.01em;color:#1B1712">Find the Ancestors</span>
+        <span style="font-size:9.5pt;color:#1B1712;max-width:5.6in;text-wrap:pretty">Twelve people that Jubilee School students wrote about rest here at Eden. Follow the numbers on the map, find each headstone, and check the box when you do.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.12in;font-size:8.5pt;color:#1B1712;min-width:2.9in">
+        <div style="display:flex;align-items:baseline;gap:0.08in"><span style="letter-spacing:0.12em;text-transform:uppercase;font-size:7.5pt">Explorer</span><span style="flex:1;border-bottom:1px solid #1B1712"></span></div>
+        <div style="display:flex;align-items:baseline;gap:0.08in"><span style="letter-spacing:0.12em;text-transform:uppercase;font-size:7.5pt">Date</span><span style="flex:1;border-bottom:1px solid #1B1712"></span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.14in;min-height:0">
+      <div style="position:relative;width:100%;aspect-ratio:1852/856;background:url('assets/plan-base.png') center/100% 100% no-repeat;border:1px solid #D9D4C4">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true">
+          <line x1="85.35" y1="62.35" x2="80" y2="74" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+          <line x1="89.8" y1="60.47" x2="95" y2="50" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+          <line x1="84.78" y1="26.33" x2="91.5" y2="34" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+          <line x1="84.77" y1="19.66" x2="77.5" y2="12" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+        </svg>
+        <div style="position:absolute;left:32.4%;top:51.4%;width:19.44%;height:35.05%;border:2px dashed #FF6B2C;background:rgba(255,107,44,0.10)"></div>
+        <span style="position:absolute;left:32.4%;top:51.4%;transform:translate(0,-100%);background:#FF6B2C;color:#FFFFFF;font-size:6.5pt;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.02in 0.06in;border-radius:2px;white-space:nowrap">1–8 · see close-up below</span>
+        <span style="position:absolute;left:41.92%;top:70.74%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:40.57%;top:58.68%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:39.87%;top:58.77%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:36.31%;top:60.92%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:42.32%;top:78.31%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:42.1%;top:74.08%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:42.04%;top:77.52%;width:0.07in;height:0.07in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:48.79%;top:80.58%;width:0.07in;height:0.07in;border-radius:50%;background:#E2337A;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:85.35%;top:62.35%;width:0.09in;height:0.09in;border-radius:50%;background:#00A3E0;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:89.8%;top:60.47%;width:0.09in;height:0.09in;border-radius:50%;background:#00A3E0;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:84.78%;top:26.33%;width:0.09in;height:0.09in;border-radius:50%;background:#2EB872;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:84.77%;top:19.66%;width:0.09in;height:0.09in;border-radius:50%;background:#2EB872;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+        <span style="position:absolute;left:80%;top:74%;transform:translate(-50%,-50%);width:0.24in;height:0.24in;border-radius:50%;background:#00A3E0;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:8.5pt;display:flex;align-items:center;justify-content:center">9</span>
+        <span style="position:absolute;left:95%;top:50%;transform:translate(-50%,-50%);width:0.24in;height:0.24in;border-radius:50%;background:#00A3E0;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:8.5pt;display:flex;align-items:center;justify-content:center">10</span>
+        <span style="position:absolute;left:91.5%;top:34%;transform:translate(-50%,-50%);width:0.24in;height:0.24in;border-radius:50%;background:#2EB872;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:8.5pt;display:flex;align-items:center;justify-content:center">11</span>
+        <span style="position:absolute;left:77.5%;top:12%;transform:translate(-50%,-50%);width:0.24in;height:0.24in;border-radius:50%;background:#2EB872;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:8.5pt;display:flex;align-items:center;justify-content:center">12</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.06in;flex:1;min-height:0">
+        <span style="font-size:7.5pt;letter-spacing:0.22em;text-transform:uppercase;color:#FF6B2C;font-weight:700">Close-up · Lebanon &amp; John Brown sections</span>
+        <div style="position:relative;width:4.15in;aspect-ratio:1.2;background:url('assets/plan-base.png') 40.21% 79.14% / 514.44% 285.33% no-repeat;border:2px dashed #FF6B2C;border-radius:4px">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true">
+            <line x1="48.97" y1="55.17" x2="62" y2="50" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="42.06" y1="20.77" x2="52" y2="10" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="38.44" y1="21.03" x2="29" y2="10" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="20.14" y1="27.17" x2="11" y2="38" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="51.06" y1="76.77" x2="63" y2="86" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="49.89" y1="64.7" x2="63" y2="66" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="49.61" y1="74.53" x2="36" y2="80" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+            <line x1="84.33" y1="83.27" x2="84" y2="68" stroke="#1B1712" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <span style="position:absolute;left:48.97%;top:55.17%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:42.06%;top:20.77%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:38.44%;top:21.03%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:20.14%;top:27.17%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:51.06%;top:76.77%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:49.89%;top:64.7%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:49.61%;top:74.53%;width:0.1in;height:0.1in;border-radius:50%;background:#FF6B2C;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:84.33%;top:83.27%;width:0.1in;height:0.1in;border-radius:50%;background:#E2337A;border:1.5px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,0.25);transform:translate(-50%,-50%)"></span>
+          <span style="position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">1</span>
+          <span style="position:absolute;left:52%;top:10%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">2</span>
+          <span style="position:absolute;left:29%;top:10%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">3</span>
+          <span style="position:absolute;left:11%;top:38%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">4</span>
+          <span style="position:absolute;left:63%;top:86%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">5</span>
+          <span style="position:absolute;left:63%;top:66%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">6</span>
+          <span style="position:absolute;left:36%;top:80%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">7</span>
+          <span style="position:absolute;left:84%;top:68%;transform:translate(-50%,-50%);width:0.26in;height:0.26in;border-radius:50%;background:#E2337A;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">8</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.1in;min-height:0">
+      <span style="font-size:7.5pt;letter-spacing:0.22em;text-transform:uppercase;color:#E2337A;font-weight:700">Who to find</span>
+      <div style="display:grid;grid-template-columns:0.26in minmax(0,1fr) auto 0.22in;column-gap:0.09in;row-gap:0.03in;align-items:center;font-size:8.5pt">
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">1</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">William Still</span><span style="font-size:7.5pt;color:#6E6759">Father of the Underground Railroad · 1821–1902</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 16</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">2</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Octavius Catto</span><span style="font-size:7.5pt;color:#6E6759">Teacher, civil rights leader, ballplayer · 1839–1871</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 124</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">3</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Caroline LeCount</span><span style="font-size:7.5pt;color:#6E6759">Teacher who desegregated streetcars · 1846–1923</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 187</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">4</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Laura Wheeler Waring</span><span style="font-size:7.5pt;color:#6E6759">Painter and art teacher · 1887–1984</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 680</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">5</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">James Forten</span><span style="font-size:7.5pt;color:#6E6759">Sailmaker and abolitionist · 1766–1842</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 25</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">6</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Charles L. Blockson</span><span style="font-size:7.5pt;color:#6E6759">Historian and book collector · 1933–2023</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 20</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#FF6B2C;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">7</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Rev. Absalom Jones</span><span style="font-size:7.5pt;color:#6E6759">First Black Episcopal priest · 1746–1818</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#FF6B2C;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Lebanon · Lot 39</span><span style="width:0.22in;height:0.22in;border:2px solid #FF6B2C;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#E2337A;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">8</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Frances Ellen Watkins Harper</span><span style="font-size:7.5pt;color:#6E6759">Poet and abolitionist · 1825–1911</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#E2337A;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">John Brown · Lot 487</span><span style="width:0.22in;height:0.22in;border:2px solid #E2337A;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#00A3E0;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">9</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Marian Anderson</span><span style="font-size:7.5pt;color:#6E6759">World-famous singer · 1897–1993</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#00A3E0;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Celestine · Lot 1158</span><span style="width:0.22in;height:0.22in;border:2px solid #00A3E0;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#00A3E0;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">10</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Christopher J. Perry</span><span style="font-size:7.5pt;color:#6E6759">Founder of the Philadelphia Tribune · 1854–1921</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#00A3E0;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Celestine · Lot 1097</span><span style="width:0.22in;height:0.22in;border:2px solid #00A3E0;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#2EB872;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">11</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">William Whipper</span><span style="font-size:7.5pt;color:#6E6759">Abolitionist and lumber merchant · 1804–1876</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#2EB872;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Olive · Lot 353</span><span style="width:0.22in;height:0.22in;border:2px solid #2EB872;border-radius:3px"></span>
+        <span style="width:0.26in;height:0.26in;border-radius:50%;background:#2EB872;color:#FFFFFF;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center">12</span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600">Jessie Redmon Fauset</span><span style="font-size:7.5pt;color:#6E6759">Harlem Renaissance writer · 1882–1961</span></span><span style="font-size:7pt;font-weight:600;color:#FFFFFF;background:#2EB872;padding:0.02in 0.07in;border-radius:2px;white-space:nowrap">Olive · Lot 93</span><span style="width:0.22in;height:0.22in;border:2px solid #2EB872;border-radius:3px"></span>
+      </div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.06in;border-top:2px solid #00A3E0;padding-top:0.1in;font-size:7.8pt;color:#1B1712;line-height:1.45">
+        <span><strong style="color:#1B1712">How to explore.</strong> Start at the Springfield Avenue gate. Section names are printed on the map; lot numbers are on small markers along the paths. Ask at the Office (marked) if you get stuck.</span>
+        <span><strong style="color:#1B1712">Be a good guest.</strong> Eden is a resting place. Walk on the paths, speak softly, and leave every marker just as you found it.</span>
+        <span style="font-size:7pt;letter-spacing:0.16em;text-transform:uppercase;color:#00A3E0;font-weight:700">Eden Cemetery · 1434 Springfield Rd, Collingdale PA · Letters to the Ancestors, Jubilee School</span>
+      </div>
+    </div>
+  </section>
+</doc-page>
+</div>
+<footer class="sf noprint"><div class="sf-in"><div class="sf-col"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px;letter-spacing:.04em;color:#F6F4EA">EDEN <span style="color:#E9AD16">CEMETERY</span></span><span style="line-height:1.8">1434 Springfield Road<br>Collingdale, Pennsylvania 19023<br>610‑583‑8737</span><span style="font-size:12.5px;line-height:1.7;color:#9C988C">A National Underground Railroad Network to Freedom site, listed on the National Register of Historic Places. Member, ASALH &amp; Pennsylvania Hallowed Grounds.</span></div><div class="sf-col"><h4>Our Story</h4><a href="./index.html#history">Beginnings · 1902</a><a href="./index.html#notables">Notable Residents</a><span>Lebanon &amp; Olive Reinterments</span><span>Eden Stories</span></div><div class="sf-col"><h4>Visit</h4><a href="./index.html#map">Grounds Map</a><a href="./index.html#map">Tours &amp; Events</a><span>Plan a Visit</span><span>Burial Records &amp; Research</span></div><div class="sf-col"><h4>Services &amp; Support</h4><a href="./index.html#services">Burial Options</a><a href="./index.html#services">Memorials &amp; Headstones</a><a href="./index.html#friends">Friends of Eden</a><a href="./index.html#contact">Contact Us</a></div></div><div class="sf-bar"><span>© 2026 Eden Cemetery Company. Preserving memory and cultural continuity since 1902.</span><span style="font-style:italic;font-family:'Bricolage Grotesque',sans-serif;font-size:15px">“History ignored is history repeated.”</span></div></footer>
+</x-dc>
+</body>
+</html>
