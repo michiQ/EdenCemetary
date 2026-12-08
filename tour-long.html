@@ -127,7 +127,7 @@
 <div id="app">
 <header id="tourbar">
   <span class="sub">Full Walk</span>
-  <nav><a href="./tour-short.html">Short walk →</a><a href="./tour-long-print.html">Print the walk</a></nav>
+  <nav><a href="./tour-short.html">Short walk →</a><a href="./guide.html?walk=long">All stops</a><a href="./tour-long-print.html">Print the walk</a></nav>
 </header>
 <div id="prog"><div class="row"><span class="stop" id="stopName"></span><span class="cnt" id="stopCnt"></span></div><div id="segs"></div></div>
 <div id="nav">
@@ -179,6 +179,8 @@ for(const [name,q] of Object.entries(SEC)){
 }
 // walking route along the drawn roads: faint full route + bold leg to the current stop
 const RT=window.TOUR_ROUTES['long'];
+// gold walking route traced from the entrance through the stops
+if(RT&&RT.legs){const _rl=RT.legs.map(lg=>lg.map(pt=>xy(pt[0],pt[1])));L.polyline(_rl,{color:'#2A2620',weight:7,opacity:.3,lineJoin:'round',lineCap:'round',interactive:false}).addTo(map);L.polyline(_rl,{color:'#C9A227',weight:4,opacity:.9,lineJoin:'round',lineCap:'round',interactive:false}).addTo(map);}
 let pins=L.layerGroup().addTo(map), cur=null;
 function render(){
   const p=T.panels[idx];

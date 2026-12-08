@@ -704,7 +704,7 @@
           <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Time Travel — The Past in the Present</span>
         </div>
         <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Self-Guided Walks</h1>
-        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Walk the grounds at your own pace. Two phone-friendly walks lead you through Eden’s historic sections — including the reinterred grounds of Lebanon and Olive Cemeteries — and the people who rest there.</p>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Walk the grounds at your own pace. Phone-friendly self-guided walks lead you through Eden’s historic sections — including the reinterred grounds of Lebanon and Olive Cemeteries — and the people who rest there.</p>
         <span onClick="{{ goMap }}" style="align-self:flex-start;margin-top:8px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldHi }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#F6F4EA">Open the interactive map →</span>
       </div>
     </section>
@@ -713,15 +713,19 @@
       <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,5vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,64px);align-items:center">
         <div style="display:flex;flex-direction:column;gap:22px">
           <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Choose a walk</span>
-          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,42px);margin:0;line-height:1.1;text-wrap:balance">Each stop shows where you are on the plan and tells the stories of the graves around you.</h2>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,42px);margin:0;line-height:1.1;text-wrap:balance">Follow our Self-Guided Walks</h2>
           <p style="font-size:16px;line-height:1.75;color:#4A4438;margin:0;max-width:56ch;text-wrap:pretty">Open a walk on your phone before you set out, or print a route sheet to carry along. Take care — the ground can be uneven.</p>
           <div style="display:flex;flex-direction:column;gap:14px;margin-top:6px">
-            <a href="./tour-short.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:{{ gold }};color:{{ goldText }};text-decoration:none;min-height:72px" style-hover="background:{{ goldHi }}">
+            <a href="./guide.html?walk=short" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:{{ gold }};color:{{ goldText }};text-decoration:none;min-height:72px" style-hover="background:{{ goldHi }}">
               <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.15">Short Walk</span><span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85">Four stops · Richard Allen, Lehmann, Lebanon, John Brown</span></span>
               <span aria-hidden="true" style="font-size:26px;line-height:1">→</span>
             </a>
-            <a href="./tour-long.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border:1.5px solid #1B1712;color:#1B1712;text-decoration:none;min-height:72px" style-hover="background:#1B1712;color:{{ goldHi }}">
+            <a href="./guide.html?walk=long" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border:1.5px solid #1B1712;color:#1B1712;text-decoration:none;min-height:72px" style-hover="background:#1B1712;color:{{ goldHi }}">
               <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.15">Full Walk</span><span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85">Eight stops · adds Celestine, Bowers, and Olive</span></span>
+              <span aria-hidden="true" style="font-size:26px;line-height:1">→</span>
+            </a>
+            <a href="./guide.html?walk=ugrr" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;background:{{ headerBg }};color:{{ goldHi }};text-decoration:none;min-height:72px" style-hover="background:#1B0A4A">
+              <span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.15">Underground Railroad Walk</span><span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85">Eight stops · Smith, Whipper, Depee, Bias, Duterte, Forten, Still</span></span>
               <span aria-hidden="true" style="font-size:26px;line-height:1">→</span>
             </a>
           </div>
@@ -1170,7 +1174,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;charcoal&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#524D40&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;gold&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E9AD16&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;header&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#160938&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;showFriends&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pages&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;charcoal&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#524D40&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;gold&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E9AD16&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;header&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#120535&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;showFriends&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pages&quot;}}">
 class Component extends DCLogic {
   state = { page: 'home', menuOpen: false, openPress: {}, mob: false, videoOn: false, people: [], groups: {}, cat: 'all', dq: '', showAll: false, notables: [], dirCats: [], dirCat: 'All', dirQuery: '' };
 
@@ -1341,7 +1345,7 @@ class Component extends DCLogic {
     const page = this.state.page;
     const gold = this.props.gold ?? '#E9AD16';
     const charcoal = this.props.charcoal ?? '#524D40';
-    const headerBg = this.props.header ?? '#160938';
+    const headerBg = this.props.header ?? '#120535';
 
     // Derived shades for each charcoal option
     const shades = {

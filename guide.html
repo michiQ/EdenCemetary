@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eden Cemetery — Self-Guided Walk</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1712;--char:#1C1B19;--gold:#C9A227;--goldhi:#EFC94C;--golddk:#8A6D12;--cream:#F5F4F0;--paper:#FBFAF6;--panel:#FFFFFF;--line:#DDDAD0;--body:#403A30;--mute:#6E6759;--dark:#2A2620;--dline:#3A3833}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+/* site header shell */
+.sh{background:#050400;color:var(--cream);position:relative;z-index:50}
+.sh-in{max-width:1180px;margin:0 auto;padding:18px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sh-logo{display:flex;flex-direction:column;line-height:1}
+.sh-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px;letter-spacing:.01em}
+.sh-name b{color:var(--goldhi);font-weight:700}
+.sh-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9C988C;margin-top:5px}
+.sh-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;letter-spacing:.02em}
+.sh-nav a{color:#CFCCC4;text-decoration:none}
+.sh-nav a:hover,.sh-nav a.on{color:var(--goldhi)}
+/* subbar */
+.sub{background:var(--dark);color:var(--cream);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--dline)}
+.sub-in{max-width:1180px;margin:0 auto;padding:11px clamp(16px,4vw,40px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sub .wname{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--goldhi);font-weight:600}
+.sub .sp{flex:1}
+.sub a{font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;color:#CFCCC4;border:1px solid var(--dline);padding:8px 13px;white-space:nowrap}
+.sub a:hover{border-color:var(--golddk);color:var(--goldhi)}
+.sub a.pr{background:var(--goldhi);color:#201C12;border-color:var(--goldhi)}
+/* intro */
+.intro{background:var(--dark);color:#F3EFE6}
+.intro-in{max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,66px) clamp(20px,5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(30px,5vw,60px);align-items:center}
+@media(max-width:780px){.intro-in{grid-template-columns:1fr;gap:30px}}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow .r{width:34px;height:1px;background:var(--gold)}
+.eyebrow span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,56px);margin:0 0 6px;line-height:1.05}
+.intro .tag{font-family:'Bricolage Grotesque',sans-serif;font-style:italic;font-size:19px;color:var(--goldhi);margin-bottom:22px}
+.intro p{font-size:16px;line-height:1.75;color:#D8D3C7;margin:0 0 14px;max-width:68ch}
+.intro-cta{display:flex;flex-direction:column;gap:14px}
+.btn-primary,.btn-ghost{display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-decoration:none;padding:22px 24px;white-space:nowrap;border-radius:4px;text-align:center}
+.btn-primary{background:var(--goldhi);color:#201C12;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.btn-primary:hover{background:#fff}
+.btn-ghost{border:1px solid #6f6a5c;color:#E6E1D5}
+.btn-ghost:hover{border-color:var(--goldhi);color:var(--goldhi)}
+@media(max-width:780px){.intro-cta{order:3}}
+.n2f{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid var(--dline)}
+.n2f img{width:132px;height:auto;flex:0 0 auto;filter:brightness(1.1)}
+.n2f span{font-size:13px;line-height:1.65;color:#C7C2B6;max-width:52ch}
+/* overview map */
+.mapwrap{background:var(--cream);border-bottom:1px solid var(--line)}
+.mapwrap-in{max-width:960px;margin:0 auto;padding:clamp(26px,4vw,40px) clamp(20px,5vw,40px)}
+.mapwrap .cap{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--golddk);font-weight:600;margin-bottom:12px}
+.planbox{position:relative;border:1px solid var(--line);background:#EFEDE6;overflow:hidden}
+.planbox svg{display:block;width:100%;height:auto}
+.planbox .plan-img{filter:grayscale(1) contrast(.9) brightness(1.12) opacity(.6)}
+.rt-case{fill:none;stroke:#2A2620;stroke-opacity:.35;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.rt-line{fill:none;stroke:#C9A227;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.stopdot{fill:#2A2620;stroke:#EFC94C;stroke-width:2.5}
+.stopnum{fill:#EFC94C;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px;text-anchor:middle;dominant-baseline:central}
+.gate{fill:#8A6D12;stroke:#FBFAF6;stroke-width:2}
+.gatetx{fill:#403A30;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:20px;text-anchor:middle}
+/* stops */
+.stops{max-width:960px;margin:0 auto;padding:clamp(30px,5vw,54px) clamp(20px,5vw,40px) 60px}
+.stop{display:grid;grid-template-columns:64px 1fr;gap:22px;padding:34px 0;border-bottom:1px solid var(--line)}
+.stop:last-child{border-bottom:0}
+.badge{width:52px;height:52px;border-radius:50%;background:var(--dark);color:var(--goldhi);font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.badge.cont{background:none;border:none;color:var(--line);font-size:14px;height:auto}
+.seclabel{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--golddk);font-weight:600;margin-bottom:6px}
+.stop h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(21px,3.4vw,27px);margin:0 0 14px;line-height:1.2;color:var(--ink)}
+.stop p{font-size:15.5px;line-height:1.72;color:var(--body);margin:0 0 13px}
+.people{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.person{display:flex;gap:13px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:11px 15px 11px 11px;min-width:240px;flex:1 1 240px;max-width:340px}
+.person img{width:60px;height:72px;object-fit:cover;object-position:center;border:1px solid var(--line);flex:0 0 auto;background:var(--cream)}
+.person .pn{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:15px;line-height:1.2}
+.person .pd{font-size:12.5px;color:var(--mute);font-style:italic;margin-top:2px}
+.person .pl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--golddk);margin-top:5px}
+/* end cta */
+.endcta{background:var(--cream);border-top:1px solid var(--line)}
+.endcta-in{max-width:960px;margin:0 auto;padding:40px clamp(20px,5vw,40px);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.endcta .t{flex:1;min-width:220px}
+.endcta h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:21px;margin:0 0 5px}
+.endcta p{margin:0;font-size:14px;color:var(--mute)}
+.endcta a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;padding:12px 18px;border:1px solid var(--golddk);color:var(--golddk);white-space:nowrap}
+.endcta a.pr{background:var(--dark);color:var(--goldhi);border-color:var(--dark)}
+.endcta a:hover{background:var(--dark);color:var(--goldhi);border-color:var(--dark)}
+/* footer */
+.sf{background:#050400;color:#9C988C;font-size:13px}
+.sf-in{max-width:1180px;margin:0 auto;padding:34px clamp(16px,4vw,40px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sf b{color:var(--cream);font-family:'Bricolage Grotesque',sans-serif}
+@media(max-width:620px){.stop{grid-template-columns:46px 1fr;gap:14px}.badge{width:40px;height:40px;font-size:17px}}
+</style>
+</head>
+<body>
+<header class="sh"><div class="sh-in">
+  <a class="sh-logo" href="index.html" style="text-decoration:none">
+    <span class="sh-name">EDEN <b>CEMETERY</b></span>
+    <span class="sh-tag">Historic · Est. 1902 · Collingdale, PA</span>
+  </a>
+  <nav class="sh-nav">
+    <a href="index.html">Home</a><a href="index.html#map">Map &amp; Tours</a>
+    <a href="index.html#walks" class="on">Walks</a><a href="index.html#notables">Notable Residents</a>
+  </nav>
+</div></header>
+
+<div class="sub"><div class="sub-in">
+  <span class="wname" id="wname">Self-Guided Walk</span>
+  <span class="sp"></span>
+  <a id="lnk-walk" href="#">▶ Self-Guided Tour</a>
+  <a id="lnk-other" href="#">Other walk</a>
+  <a id="lnk-print" class="pr" href="#">⤓ Print the walk</a>
+</div></div>
+
+<section class="intro"><div class="intro-in">
+  <div class="intro-main">
+    <div class="eyebrow"><span class="r"></span><span>Eden Cemetery · Self-Guided Walk</span></div>
+    <h1 id="title">Self-Guided Walk</h1>
+    <div class="tag" id="tag"></div>
+    <div id="introtext"></div>
+    <div class="n2f">
+      <img src="assets/logo-network-to-freedom.png" alt="National Underground Railroad Network to Freedom">
+      <span>Eden Cemetery is a site in the <b style="color:#E9DFC4">National Underground Railroad Network to Freedom</b>, honoring the people and places that carried the fight for freedom.</span>
+    </div>
+  </div>
+  <aside class="intro-cta">
+    <a class="btn-primary" id="hero-tour" href="#">&#9654; Start the Self-Guided Tour</a>
+    <a class="btn-ghost" id="hero-print" href="#">&#10515; Print the Walk</a>
+  </aside>
+</div></section>
+
+<section class="mapwrap"><div class="mapwrap-in">
+  <div class="cap">The walk at a glance</div>
+  <div class="planbox" id="planbox"></div>
+</div></section>
+
+<main class="stops" id="stops"></main>
+
+<section class="endcta"><div class="endcta-in">
+  <div class="t">
+    <h3>Take this walk with you</h3>
+    <p>Print the one-page route sheet, or open the step-by-step walkthrough on your phone at the grounds.</p>
+  </div>
+  <a id="cta-walk" href="#">▶ Open the Self-Guided Tour</a>
+  <a id="cta-print" class="pr" href="#">⤓ Print the walk</a>
+</div></section>
+
+<footer class="sf"><div class="sf-in">
+  <div><b>Eden Cemetery</b><br>1434 Springfield Road, Collingdale, PA 19023<br>610-583-8737</div>
+  <div style="text-align:right">A National Underground Railroad Network to Freedom site.<br>Listed on the National Register of Historic Places.</div>
+</div></footer>
+
+<script src="./tour-data.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+let walk=(params.get('walk')||'long').toLowerCase();
+if(!window.TOURS||!window.TOURS[walk]) walk='long';
+const T=window.TOURS[walk];
+const PEOPLE={}; (window.TOUR_PEOPLE||[]).forEach(p=>PEOPLE[p.id]=p);
+const other = walk==='long'?'short':'long';
+
+document.getElementById('wname').textContent=T.name;
+document.getElementById('title').textContent=T.name;
+document.getElementById('tag').textContent=T.tag||'';
+document.title='Eden Cemetery — '+T.name+' (Self-Guided)';
+// intro text: use the opening panel's text if present, else intro
+const opening=(T.panels||[]).find(p=>/opening/i.test(p.label||'')||p.stop===0);
+const introHtml=(opening&&opening.text?opening.text:[T.intro]).map(t=>'<p>'+t+'</p>').join('');
+document.getElementById('introtext').innerHTML=introHtml;
+
+// links
+document.getElementById('lnk-walk').href='tour-'+walk+'.html';
+document.getElementById('cta-walk').href='tour-'+walk+'.html';
+document.getElementById('hero-tour').href='tour-'+walk+'.html';
+document.getElementById('lnk-print').href='tour-'+walk+'-print.html';
+document.getElementById('cta-print').href='tour-'+walk+'-print.html';
+document.getElementById('hero-print').href='tour-'+walk+'-print.html';
+const lo=document.getElementById('lnk-other');
+lo.textContent=(other==='long'?'Full walk':'Short walk')+' →';
+lo.href='guide.html?walk='+other;
+
+// overview map: plan with the walk route and numbered stops
+(function buildMap(){
+  const P=window.TOUR_PLAN||{w:1852,h:856};
+  const R=(window.TOUR_ROUTES||{})[walk];
+  const gate=(window.TOUR_ROUTES||{}).gate;
+  const box=document.getElementById('planbox');
+  if(!R){ box.parentElement.parentElement.style.display='none'; return; }
+  const legs=R.legs||[];
+  let stops=(R.stops||[]).slice();
+  if(stops.length>1){const a=stops[0],b=stops[stops.length-1]; if(a[0]===b[0]&&a[1]===b[1]) stops=stops.slice(0,-1);}
+  let svg='<svg viewBox="0 0 '+P.w+' '+P.h+'" xmlns="http://www.w3.org/2000/svg">';
+  svg+='<image class="plan-img" href="assets/plan-base.png" x="0" y="0" width="'+P.w+'" height="'+P.h+'" preserveAspectRatio="xMidYMid meet"/>';
+  legs.forEach(leg=>{svg+='<polyline class="rt-case" points="'+leg.map(p=>p[0]+','+p[1]).join(' ')+'"/>';});
+  legs.forEach(leg=>{svg+='<polyline class="rt-line" points="'+leg.map(p=>p[0]+','+p[1]).join(' ')+'"/>';});
+  if(gate){svg+='<text class="gatetx" x="'+gate[0]+'" y="'+(gate[1]-18)+'">Entrance</text><circle class="gate" cx="'+gate[0]+'" cy="'+gate[1]+'" r="11"/>';}
+  stops.forEach((s,i)=>{svg+='<circle class="stopdot" cx="'+s[0]+'" cy="'+s[1]+'" r="23"/><text class="stopnum" x="'+s[0]+'" y="'+s[1]+'">'+(i+1)+'</text>';});
+  svg+='</svg>';
+  box.innerHTML=svg;
+})();
+
+// stops (skip the opening panel — it's the intro above)
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const stopNum=lab=>{const m=/stop\s*(\d+)/i.exec(lab||'');return m?m[1]:null;};
+const isCont=lab=>/continued/i.test(lab||'');
+const box=document.getElementById('stops');
+let lastNum=null;
+(T.panels||[]).forEach(panel=>{
+  if(opening&&panel===opening) return;
+  const num=stopNum(panel.label);
+  const cont=isCont(panel.label)|| (num&&num===lastNum);
+  if(num) lastNum=num;
+  const el=document.createElement('section'); el.className='stop';
+  const badge = cont ? '<div class="badge cont">•</div>' : '<div class="badge">'+(num||'•')+'</div>';
+  let body='<div>';
+  if(panel.sec) body+='<div class="seclabel">'+esc(panel.sec)+(panel.label&&!/section/i.test(panel.label)?'':'')+' section</div>';
+  if(panel.title) body+='<h2>'+esc(panel.title)+'</h2>';
+  (panel.text||[]).forEach(t=>body+='<p>'+esc(t)+'</p>');
+  // people
+  const ppl=(panel.people||[]).map(id=>PEOPLE[id]).filter(Boolean);
+  if(ppl.length){
+    body+='<div class="people">';
+    ppl.forEach(p=>{
+      body+='<div class="person">';
+      if(p.pic) body+='<img src="'+esc(p.pic)+'" alt="" onerror="this.style.display=\'none\'">';
+      body+='<div><div class="pn">'+esc(p.n)+'</div>';
+      if(p.d&&p.d!=='-') body+='<div class="pd">'+esc(p.d)+'</div>';
+      body+='<div class="pl">Section '+esc(p.sec||'')+(p.lot&&p.lot!=='-'?' · Lot '+esc(p.lot):'')+'</div>';
+      body+='</div></div>';
+    });
+    body+='</div>';
+  }
+  body+='</div>';
+  el.innerHTML=badge+body;
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>
