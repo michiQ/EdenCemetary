@@ -33,6 +33,12 @@
   #body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
   #mapwrap{position:relative;flex:0 0 30dvh;min-height:190px;background:#EFEDE6;border-bottom:1px solid var(--line)}
   #map{position:absolute;inset:0}
+  #mapgate{display:none;position:absolute;inset:0;z-index:650;align-items:flex-end;justify-content:center;padding-bottom:14px;cursor:pointer}
+  #mapgate.hid{display:none!important}
+  #mapgate span{background:rgba(28,27,25,.82);color:#F6F4EA;font:600 11.5px/1 'Instrument Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:40px}
+  #maplock{position:absolute;right:10px;bottom:10px;z-index:670;display:none;background:rgba(28,27,25,.92);color:#EFC94C;border:0;font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border-radius:40px;cursor:pointer}
+  #maplock.on{display:block}
+  #jump{margin-left:auto;max-width:58%;appearance:none;background:#fff;color:#1B1712;border:1px solid var(--line);font:600 11px/1.1 'Instrument Sans',sans-serif;letter-spacing:.03em;padding:8px 26px 8px 11px;border-radius:5px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a7a52' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
   .leaflet-container{background:#EFEDE6;font-family:'Instrument Sans',sans-serif}
   .leaflet-image-layer{filter:grayscale(1) contrast(1.25) brightness(1.06);opacity:.85}
   .leaflet-control-zoom a{border-radius:0!important;color:var(--ink)!important;border-color:var(--line)!important}
@@ -119,7 +125,21 @@
 @media(max-width:1080px){.sf-in{grid-template-columns:1fr}}
 @media print{.sh,.sf{display:none!important}}
   #app{height:100dvh}
-  @media(max-width:899px){#app{height:auto;min-height:0}#body{overflow:visible;flex:none}#side{flex:none}#panel{overflow:visible;flex:none;padding-bottom:48px}}
+  @media(max-width:899px){
+    #app{height:auto;min-height:0}
+    #body{overflow:visible;flex:none;display:flex;flex-direction:column;padding-bottom:8px}
+    #side{flex:none;display:flex;flex-direction:column}
+    #mapwrap{flex:0 0 auto;height:42dvh;min-height:240px;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:2px 0 18px}
+    #panel{overflow:visible;flex:none;order:1;padding:18px 18px 26px}
+    #panel h2{font-size:25px;line-height:1.14}
+    #prog .row .stop,#prog .row .cnt{display:none}
+    #prog .row{gap:0}
+    #jump{margin-left:0;width:100%;max-width:100%}
+    #warn{padding:11px 18px;order:2;border-top:1px solid var(--line);border-bottom:0}
+    #nav{position:fixed;left:0;right:0;bottom:0;z-index:1100;box-shadow:0 -6px 18px rgba(8,6,2,.32);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+    #mapgate{display:flex}
+    .sf-bar{padding-bottom:84px}
+  }
 </style>
 </head>
 <body>
@@ -127,9 +147,9 @@
 <div id="app">
 <header id="tourbar">
   <span class="sub">Underground Railroad Walk</span>
-  <nav><a href="./guide.html?walk=ugrr">All stops</a><a href="./tour-ugrr-print.html">Print the walk</a></nav>
+  <nav><a href="./index.html#walks">← All walks</a><a href="./tour-ugrr-print.html">Print the walk</a></nav>
 </header>
-<div id="prog"><div class="row"><span class="stop" id="stopName"></span><span class="cnt" id="stopCnt"></span></div><div id="segs"></div></div>
+<div id="prog"><div class="row"><span class="stop" id="stopName"></span><span class="cnt" id="stopCnt"></span><select id="jump" aria-label="Jump to a stop"></select></div><div id="segs"></div></div>
 <div id="nav">
   <button id="prev" type="button">&larr; Back</button>
   <span class="pos"><b id="pn"></b> / <span id="pt"></span></span>
@@ -179,8 +199,7 @@ for(const [name,q] of Object.entries(SEC)){
 }
 // walking route along the drawn roads: faint full route + bold leg to the current stop
 const RT=window.TOUR_ROUTES['ugrr'];
-// gold walking route traced from the entrance through the stops
-if(RT&&RT.legs){const _rl=RT.legs.map(lg=>lg.map(pt=>xy(pt[0],pt[1])));L.polyline(_rl,{color:'#2A2620',weight:7,opacity:.3,lineJoin:'round',lineCap:'round',interactive:false}).addTo(map);L.polyline(_rl,{color:'#C9A227',weight:4,opacity:.9,lineJoin:'round',lineCap:'round',interactive:false}).addTo(map);}
+// route line intentionally omitted on the per-stop map (shown on the guide overview and print sheet)
 let pins=L.layerGroup().addTo(map), cur=null;
 function render(){
   const p=T.panels[idx];
@@ -191,7 +210,7 @@ function render(){
   document.getElementById('stopName').innerHTML=p.stop?('Stop '+p.stop+'<small>'+esc(p.sec)+'</small>'):(idx===0?'Start':(p.sec?'<small>'+esc(p.sec)+'</small>':''));
   document.getElementById('stopCnt').textContent=p.stop?('of '+nStops+' stops'):'';
   document.getElementById('segs').innerHTML=Array.from({length:N},(_,i)=>'<i class="'+(i<idx?'done':i===idx?'cur':'')+'"></i>').join('');
-  document.getElementById('pn').textContent=idx+1; document.getElementById('pt').textContent=N;
+  document.getElementById('pn').textContent=idx+1; {const _j=document.getElementById('jump'); if(_j)_j.value=idx;} document.getElementById('pt').textContent=N;
   document.getElementById('prev').disabled=idx===0; document.getElementById('next').disabled=idx===N-1;
   // map: highlight section
     cur=p.sec;
@@ -228,6 +247,20 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1); if(e.
 let sx=null,sy=null; const pnl=document.getElementById('panel');
 pnl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
 pnl.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(idx+(dx<0?1:-1));});
+// jump-to-stop dropdown
+(function(){var sel=document.getElementById('jump'); if(!sel)return;
+  sel.innerHTML=T.panels.map(function(p,i){var lab=p.stop?('Stop '+p.stop+' — '+short((PEO[(p.people||[])[0]]||{}).n||p.sec||'')):'Start · overview'; return '<option value="'+i+'">'+esc(lab)+'</option>';}).join('');
+  sel.addEventListener('change',function(){go(+sel.value);});
+})();
+// phones: read-only map so the page scrolls freely over it (no pan-trap, no chip)
+(function(){if(!window.matchMedia('(max-width:899px)').matches)return;
+  map.dragging.disable();map.touchZoom.disable();map.doubleClickZoom.disable();map.scrollWheelZoom.disable();
+})();
+// phones: slot the stop map between the title and the story; desktop keeps the two-pane
+var __mq=window.matchMedia('(max-width:899px)');
+function __place(initial){var mw=document.getElementById('mapwrap'),t=document.getElementById('ttl'),bd=document.getElementById('body');if(!mw)return;if(__mq.matches){t.after(mw);}else{bd.prepend(mw);}if(map&&map.invalidateSize)map.invalidateSize();if(!initial)render();}
+if(__mq.addEventListener)__mq.addEventListener('change',function(){__place(false);});else if(__mq.addListener)__mq.addListener(function(){__place(false);});
+__place(true);
 map.fitBounds(B); render();
 window.addEventListener('resize',()=>{map.invalidateSize();});
 </script>

@@ -109,7 +109,7 @@ a{color:inherit}
   <span class="wname" id="wname">Self-Guided Walk</span>
   <span class="sp"></span>
   <a id="lnk-walk" href="#">▶ Self-Guided Tour</a>
-  <a id="lnk-other" href="#">Other walk</a>
+  <a id="lnk-other" href="index.html#walks">← All walks</a>
   <a id="lnk-print" class="pr" href="#">⤓ Print the walk</a>
 </div></div>
 
@@ -177,8 +177,8 @@ document.getElementById('lnk-print').href='tour-'+walk+'-print.html';
 document.getElementById('cta-print').href='tour-'+walk+'-print.html';
 document.getElementById('hero-print').href='tour-'+walk+'-print.html';
 const lo=document.getElementById('lnk-other');
-lo.textContent=(other==='long'?'Full walk':'Short walk')+' →';
-lo.href='guide.html?walk='+other;
+lo.textContent='← All walks';
+lo.href='index.html#walks';
 
 // overview map: plan with the walk route and numbered stops
 (function buildMap(){
