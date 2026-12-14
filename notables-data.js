@@ -846,7 +846,7 @@ export const NOTABLES = [
   "type": "Underground Railroad",
   "section": "Lebanon",
   "lot": "727",
-  "bio": "Abolishionist, educator and mother of Sarah Mapps Douglass, educator",
+  "bio": "Abolitionist, educator and cousin of Sarah Mapps Douglass, educator",
   "mil": "",
   "link": "https://en.wikipedia.org/wiki/Grace_A._Mapps",
   "img": ""

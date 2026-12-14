@@ -54,6 +54,13 @@
   .leaflet-tooltip-top.name:before{border-top-color:var(--char)}
   .leaflet-tooltip.name.faint{background:#FFFFFFEE;color:var(--body);font-weight:500}
   .leaflet-tooltip-top.name.faint:before{border-top-color:#FFFFFFEE}
+  .glowdot{filter:drop-shadow(0 0 3px rgba(242,196,56,.95)) drop-shadow(0 0 8px rgba(242,196,56,.75));animation:dotpulse 2.4s ease-in-out infinite}
+  @keyframes dotpulse{0%,100%{filter:drop-shadow(0 0 2px rgba(242,196,56,.85)) drop-shadow(0 0 5px rgba(242,196,56,.5))}50%{filter:drop-shadow(0 0 5px rgba(242,196,56,1)) drop-shadow(0 0 13px rgba(242,196,56,.9))}}
+  @media(prefers-reduced-motion:reduce){.glowdot{animation:none;filter:drop-shadow(0 0 3px rgba(242,196,56,.95)) drop-shadow(0 0 8px rgba(242,196,56,.8))}}
+  .listen{display:inline-flex;align-items:center;gap:8px;margin:0 0 15px;padding:9px 16px 9px 14px;border:1.5px solid var(--gold);background:transparent;color:var(--char);font:600 12.5px/1 'Instrument Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;border-radius:40px;cursor:pointer;transition:background .15s,color .15s}
+  .listen:hover{background:var(--gold);color:#1C1B19}
+  .listen.on{background:var(--char);color:var(--gold);border-color:var(--char)}
+  .listen .ic{font-size:10px;line-height:1}
   #locate{white-space:nowrap;position:absolute;right:10px;bottom:10px;z-index:900;display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);padding:8px 11px;font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;min-height:36px}
   #locate.on{background:var(--char);color:var(--gold);border-color:var(--char)}
   #locate svg{width:13px;height:13px;flex:0 0 auto}
@@ -164,6 +171,7 @@
   <div id="panel">
     <div class="lab" id="lab"></div>
     <h2 id="ttl"></h2>
+    <button id="listen" class="listen" type="button" aria-label="Listen to this stop"><span class="ic" aria-hidden="true">▶</span><span class="lb">Listen</span></button>
     <div id="people"></div>
     <div id="txt"></div>
   </div>
@@ -189,7 +197,7 @@ const stopsOf=name=>T.stops.map((s,i)=>s===name?i+1:0).filter(Boolean);
 function labelHtml(name,curStop){
   const ns=stopsOf(name), isCur=ns.includes(curStop);
   const badges=ns.map(n=>'<b class="stopn'+(n===curStop?' cur':n<curStop?' done':'')+'" data-stop="'+n+'">Stop '+n+'</b>').join('');
-  return ns.length?'<div class="secunit'+(isCur?' cur':'')+'">'+badges+'</div>':'';
+  return '';
 }
 for(const [name,q] of Object.entries(SEC)){
   secLayer[name]=L.polygon(q.map(p=>xy(p[0],p[1])),{stroke:false,fill:false,interactive:false}).addTo(map);
@@ -203,9 +211,9 @@ const RT=window.TOUR_ROUTES['ugrr'];
 let pins=L.layerGroup().addTo(map), cur=null;
 function render(){
   const p=T.panels[idx];
-  document.getElementById('lab').textContent=p.label;
+  if(typeof stopSpeak==='function')stopSpeak(); document.getElementById('lab').textContent=p.label;
   document.getElementById('ttl').textContent=p.title;
-  document.getElementById('txt').innerHTML=p.text.map(t=>'<p>'+esc(t)+'</p>').join('');
+  document.getElementById('txt').innerHTML=p.text.map(t=>'<p>'+esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</p>').join('');
   const pe=document.getElementById('people'); pe.innerHTML='';
   document.getElementById('stopName').innerHTML=p.stop?('Stop '+p.stop+'<small>'+esc(p.sec)+'</small>'):(idx===0?'Start':(p.sec?'<small>'+esc(p.sec)+'</small>':''));
   document.getElementById('stopCnt').textContent=p.stop?('of '+nStops+' stops'):'';
@@ -217,13 +225,19 @@ function render(){
   for(const name of Object.keys(secMk)) if(stopsOf(name).length) secMk[name].setIcon(L.divIcon({className:'seclab',html:labelHtml(name,p.stop)}));
   for(const name of Object.keys(secMk)) secMk[name].setZIndexOffset(name===cur?2000:stopsOf(name).length?500:0);
   pins.clearLayers();
-  if(cur&&secLayer[cur]){
+  if(idx===0){
+    var seen0=new Set();
+    T.panels.forEach(function(pp){if(!pp.stop||seen0.has(pp.stop))return;var q0=PEO[(pp.people||[])[0]];if(!q0)return;seen0.add(pp.stop);L.circleMarker(xy(q0.bx,q0.by),{radius:6,weight:2,color:'#1C1B19',fillColor:'#F2C438',fillOpacity:1}).addTo(pins);});
+    var bb0=null; pins.eachLayer(function(m){var ll=m.getLatLng();bb0=bb0?bb0.extend(ll):L.latLngBounds(ll,ll);});
+    var pad0=window.innerWidth<900?[28,28]:[50,50];
+    if(bb0) map.flyToBounds(bb0,{padding:pad0,maxZoom:0,duration:.7}); else map.flyToBounds(B,{padding:[8,8],duration:.7});
+  } else if(cur&&secLayer[cur]){
         // merge graves within 25 plan-px into one pin with a combined label; alternate label direction otherwise
     const groups=[];
     for(const id of p.people){const q=PEO[id]; if(!q)continue; const g=groups.find(g=>Math.hypot(g.x-q.bx,g.y-q.by)<60); if(g)g.list.push(q); else groups.push({x:q.bx,y:q.by,list:[q]});}
     const dirs=['top','bottom','right','left'];
     groups.forEach((g,i)=>{const d=g.list[0].ld||dirs[i%dirs.length], off={top:[0,-6],bottom:[0,6],right:[8,0],left:[-8,0]}[d];
-      L.circleMarker(xy(g.x,g.y),{radius:6,weight:2,color:'#1C1B19',fillColor:'#EFC94C',fillOpacity:1}).bindTooltip(g.list.map(q=>short(q.n)).join(' · '),{permanent:true,direction:d,offset:off,className:'name'}).addTo(pins);});
+      L.circleMarker(xy(g.x,g.y),{radius:7.5,weight:2.5,color:'#1C1B19',fillColor:'#F2C438',fillOpacity:1,className:'glowdot'}).addTo(pins);});
     for(const id of p.people){const q=PEO[id]; if(!q)continue;
       if(!q.pic)continue;
       const a=document.createElement('a'); a.href='./eden-map.html?name='+encodeURIComponent(q.n); a.target='_blank'; a.rel='noopener';
@@ -247,6 +261,12 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1); if(e.
 let sx=null,sy=null; const pnl=document.getElementById('panel');
 pnl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
 pnl.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(idx+(dx<0?1:-1));});
+// Listen: read the current stop aloud with the device voice
+var __synth=window.speechSynthesis;
+function setListenBtn(on){var b=document.getElementById('listen');if(!b)return;b.classList.toggle('on',on);var lb=b.querySelector('.lb'),ic=b.querySelector('.ic');if(lb)lb.textContent=on?'Stop':'Listen';if(ic)ic.textContent=on?'\u25A0':'\u25B6';}
+function stopSpeak(){if(__synth)__synth.cancel();setListenBtn(false);}
+function speakStop(){if(!__synth)return;__synth.cancel();var p=T.panels[idx];var text=((p.title?p.title+'. ':'')+(p.text||[]).join(' ')).replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*([^*]+)\*/g,'$1');var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.96;u.onend=function(){setListenBtn(false);};u.onerror=function(){setListenBtn(false);};setListenBtn(true);__synth.speak(u);}
+(function(){var b=document.getElementById('listen');if(!b)return;if(!__synth){b.style.display='none';return;}b.addEventListener('click',function(){if(b.classList.contains('on')){stopSpeak();}else{speakStop();}});})();
 // jump-to-stop dropdown
 (function(){var sel=document.getElementById('jump'); if(!sel)return;
   sel.innerHTML=T.panels.map(function(p,i){var lab=p.stop?('Stop '+p.stop+' — '+short((PEO[(p.people||[])[0]]||{}).n||p.sec||'')):'Start · overview'; return '<option value="'+i+'">'+esc(lab)+'</option>';}).join('');
@@ -258,7 +278,7 @@ pnl.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouche
 })();
 // phones: slot the stop map between the title and the story; desktop keeps the two-pane
 var __mq=window.matchMedia('(max-width:899px)');
-function __place(initial){var mw=document.getElementById('mapwrap'),t=document.getElementById('ttl'),bd=document.getElementById('body');if(!mw)return;if(__mq.matches){t.after(mw);}else{bd.prepend(mw);}if(map&&map.invalidateSize)map.invalidateSize();if(!initial)render();}
+function __place(initial){var mw=document.getElementById('mapwrap'),t=document.getElementById('ttl'),bd=document.getElementById('body');if(!mw)return;if(__mq.matches){(document.getElementById('listen')||t).after(mw);}else{bd.prepend(mw);}if(map&&map.invalidateSize)map.invalidateSize();if(!initial)render();}
 if(__mq.addEventListener)__mq.addEventListener('change',function(){__place(false);});else if(__mq.addListener)__mq.addListener(function(){__place(false);});
 __place(true);
 map.fitBounds(B); render();

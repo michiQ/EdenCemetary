@@ -192,8 +192,6 @@ lo.href='index.html#walks';
   if(stops.length>1){const a=stops[0],b=stops[stops.length-1]; if(a[0]===b[0]&&a[1]===b[1]) stops=stops.slice(0,-1);}
   let svg='<svg viewBox="0 0 '+P.w+' '+P.h+'" xmlns="http://www.w3.org/2000/svg">';
   svg+='<image class="plan-img" href="assets/plan-base.png" x="0" y="0" width="'+P.w+'" height="'+P.h+'" preserveAspectRatio="xMidYMid meet"/>';
-  legs.forEach(leg=>{svg+='<polyline class="rt-case" points="'+leg.map(p=>p[0]+','+p[1]).join(' ')+'"/>';});
-  legs.forEach(leg=>{svg+='<polyline class="rt-line" points="'+leg.map(p=>p[0]+','+p[1]).join(' ')+'"/>';});
   if(gate){svg+='<text class="gatetx" x="'+gate[0]+'" y="'+(gate[1]-18)+'">Entrance</text><circle class="gate" cx="'+gate[0]+'" cy="'+gate[1]+'" r="11"/>';}
   stops.forEach((s,i)=>{svg+='<circle class="stopdot" cx="'+s[0]+'" cy="'+s[1]+'" r="23"/><text class="stopnum" x="'+s[0]+'" y="'+s[1]+'">'+(i+1)+'</text>';});
   svg+='</svg>';
