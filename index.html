@@ -32,17 +32,18 @@
         <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(23px,4vw,30px);letter-spacing:0.04em;color:#F6F4EA">EDEN <span style="color:{{ gold }}">CEMETERY</span></span>
         <span class="sh-tagline" style="font-size:10.5px;letter-spacing:0.32em;color:{{ dsub }};margin-top:5px;text-transform:uppercase">Historic · Est. 1902 · Collingdale, PA</span>
       </div>
-      <nav style="display:{{ navDeskDisplay }};align-items:center;gap:12px clamp(14px,2.5vw,34px);flex-wrap:wrap">
-        <span onClick="{{ goHome }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navHomeC }}" style-hover="color:{{ goldHi }}">Home</span>
-        <span onClick="{{ goHistory }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navHistoryC }}" style-hover="color:{{ goldHi }}">History</span>
-        <span onClick="{{ goMission }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navMissionC }}" style-hover="color:{{ goldHi }}">Mission &amp; Staff</span>
-        <span onClick="{{ goNotables }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navNotablesC }}" style-hover="color:{{ goldHi }}">Notable Residents</span>
-        <span onClick="{{ goJubilee }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navJubileeC }}" style-hover="color:{{ goldHi }}">For Kids</span>
-        <span onClick="{{ goMap }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navMapC }}" style-hover="color:{{ goldHi }}">Map &amp; Tours</span>
-        <span onClick="{{ goWalks }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navWalksC }}" style-hover="color:{{ goldHi }}">Walks</span>
-        <span onClick="{{ goLots }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navLotsC }}" style-hover="color:{{ goldHi }}">Find a Lot</span>
-        <span onClick="{{ goServices }}" style="cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navServicesC }}" style-hover="color:{{ goldHi }}">Cemetery Services</span>
-        <span onClick="{{ goFriends }}" style="display:{{ friendsDisplay }};cursor:pointer;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0.06em;color:{{ navFriendsC }}" style-hover="color:{{ goldHi }}">Friends of Eden</span>
+      <nav style="display:{{ navDeskDisplay }};align-items:center;gap:12px clamp(10px,1.6vw,20px);flex-wrap:wrap">
+        <span onClick="{{ goHome }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navHomeC }}" style-hover="color:{{ goldHi }}">Home</span>
+        <span onClick="{{ goHistory }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navHistoryC }}" style-hover="color:{{ goldHi }}">History</span>
+        <span onClick="{{ goMission }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navMissionC }}" style-hover="color:{{ goldHi }}">Mission &amp; Staff</span>
+        <span onClick="{{ goNotables }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navNotablesC }}" style-hover="color:{{ goldHi }}">Notable Residents</span>
+        <span onClick="{{ goJubilee }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navJubileeC }}" style-hover="color:{{ goldHi }}">For Kids</span>
+        <span onClick="{{ goMap }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navMapC }}" style-hover="color:{{ goldHi }}">Map &amp; Tours</span>
+        <span onClick="{{ goWalks }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navWalksC }}" style-hover="color:{{ goldHi }}">Walks</span>
+        <span onClick="{{ goEvents }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navEventsC }}" style-hover="color:{{ goldHi }}">Events</span>
+        <span onClick="{{ goLots }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navLotsC }}" style-hover="color:{{ goldHi }}">Find a Lot</span>
+        <span onClick="{{ goServices }}" style="cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navServicesC }}" style-hover="color:{{ goldHi }}">Cemetery Services</span>
+        <span onClick="{{ goFriends }}" style="display:{{ friendsDisplay }};cursor:pointer;white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:0.035em;color:{{ navFriendsC }}" style-hover="color:{{ goldHi }}">Friends of Eden</span>
         <span onClick="{{ goContact }}" style="display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldText }};background:{{ gold }};padding:12px 22px;white-space:nowrap" style-hover="background:{{ goldHi }}">Contact Us</span>
       </nav>
       <button type="button" onClick="{{ toggleMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuOpen }}" style="display:{{ navMobDisplay }};align-items:center;gap:10px;background:transparent;border:1px solid {{ dline }};color:#F6F4EA;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:12px 14px;cursor:pointer;min-height:44px" style-hover="border-color:{{ gold }};color:{{ gold }}">
@@ -58,6 +59,7 @@
         <span onClick="{{ goJubilee }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navJubileeC }}" style-hover="color:{{ goldHi }}">For Kids</span>
         <span onClick="{{ goMap }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navMapC }}" style-hover="color:{{ goldHi }}">Map &amp; Tours</span>
         <span onClick="{{ goWalks }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navWalksC }}" style-hover="color:{{ goldHi }}">Self-Guided Walks</span>
+        <span onClick="{{ goEvents }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navEventsC }}" style-hover="color:{{ goldHi }}">Events</span>
         <span onClick="{{ goLots }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navLotsC }}" style-hover="color:{{ goldHi }}">Find a Lot</span>
         <span onClick="{{ goServices }}" style="cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navServicesC }}" style-hover="color:{{ goldHi }}">Cemetery Services</span>
         <span onClick="{{ goFriends }}" style="display:{{ friendsMobDisplay }};cursor:pointer;font-size:17px;font-weight:500;letter-spacing:0.04em;padding:14px 0;border-bottom:1px solid {{ dline }};color:{{ navFriendsC }}" style-hover="color:{{ goldHi }}">Friends of Eden</span>
@@ -767,6 +769,47 @@
   </sc-if>
 
   <!-- ============ FIND A LOT ============ -->
+  <!-- ============ EVENTS ============ -->
+  <sc-if value="{{ isEvents }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Events">
+
+    <section style="background:{{ dark }};color:#F6F4EA">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,80px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:36px;height:1px;background:{{ gold }}"></span>
+          <span style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:{{ gold }}">Gather at Eden</span>
+        </div>
+        <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,7vw,58px);margin:0;line-height:1.08">Events</h1>
+        <p style="font-size:17px;line-height:1.75;color:{{ dmute }};margin:0;max-width:70ch">Tours, commemorations, clean-up days, and community gatherings at Historic Eden Cemetery. Our Facebook page carries the latest dates, photos, and announcements.</p>
+      </div>
+    </section>
+
+    <section style="background:#F5F4F0">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,5vw,40px);display:grid;grid-template-columns:{{ gHalf }};gap:clamp(32px,5vw,72px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ goldInk }}">Follow along</span>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,5vw,42px);margin:0;line-height:1.1;text-wrap:balance">See events and the latest news on Facebook</h2>
+          <p style="font-size:16px;line-height:1.75;color:#4A4438;margin:0;max-width:56ch;text-wrap:pretty">Follow Historic Eden Cemetery for upcoming events, photos from the grounds, and stories of the people who rest here.</p>
+          <a href="https://www.facebook.com/people/Historic-Eden-Cemetery/100015504661857/" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;background:{{ gold }};color:{{ goldText }};text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase" style-hover="background:#1B1712;color:{{ goldHi }}">Historic Eden Cemetery on Facebook →</a>
+          <span onClick="{{ goContact }}" style="align-self:flex-start;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldInk }};border-bottom:2px solid {{ gold }};padding-bottom:5px" style-hover="color:#1B1712;border-color:#1B1712">Ask about hosting an event →</span>
+        </div>
+        <div style="width:100%;max-width:500px;justify-self:center;border:1px solid #DDDAD0;background:#FFFFFF;box-shadow:0 12px 30px rgba(27,23,18,0.14)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;background:{{ dark }};color:#F6F4EA;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase"><span>Live from Historic Eden Cemetery</span><a href="https://www.facebook.com/people/Historic-Eden-Cemetery/100015504661857/" target="_blank" rel="noopener" style="color:{{ goldHi }};text-decoration:none;border:1px solid {{ goldHi }};padding:4px 11px" style-hover="background:{{ goldHi }};color:#1B1712">Open</a></div>
+          <div style="position:relative;height:760px;overflow:hidden">
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;line-height:1.25;color:#1B1712">The latest from our Facebook page</span>
+              <span style="font-size:14.5px;line-height:1.6;color:#6E6759;max-width:34ch">If the feed does not appear here, open our page on Facebook.</span>
+              <a href="https://www.facebook.com/people/Historic-Eden-Cemetery/100015504661857/" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:{{ goldInk }};text-decoration:none;border-bottom:2px solid {{ gold }};padding-bottom:4px">Open Facebook →</a>
+            </div>
+            <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100015504661857&tabs=timeline%2Cevents&width=500&height=760&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" title="Historic Eden Cemetery on Facebook" loading="lazy" scrolling="no" allow="encrypted-media" style="position:relative;display:block;width:100%;height:760px;border:0"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
   <sc-if value="{{ isLots }}" hint-placeholder-val="{{ false }}">
   <main data-screen-label="Find a Lot">
 
@@ -1180,6 +1223,7 @@
         <span style="font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:{{ gold }}">Visit</span>
         <span onClick="{{ goMap }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Grounds Map</span>
         <span onClick="{{ goWalks }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Self-Guided Walks</span>
+        <span onClick="{{ goEvents }}" style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Events</span>
         <span style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Plan a Visit</span>
         <span style="font-size:14px;cursor:pointer" style-hover="color:{{ goldHi }}">Burial Records &amp; Research</span>
       </div>
@@ -1290,7 +1334,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     window.__eden = this;
-    this._onHash = () => { const k = location.hash.slice(1); if (['home','history','mission','notables','jubilee','map','walks','lots','services','friends','contact'].includes(k)) this.go(k); };
+    this._onHash = () => { const k = location.hash.slice(1); if (['home','history','mission','notables','jubilee','map','walks','events','lots','services','friends','contact'].includes(k)) this.go(k); };
     this._onHash(); window.addEventListener('hashchange', this._onHash);
     this.loadPeople();
     this._kmRO = new ResizeObserver(() => this.fitKidsPreview()); this._kmRO.observe(document.body);
@@ -1493,6 +1537,9 @@ class Component extends DCLogic {
       isWalks: page === 'walks',
       goWalks: () => this.go('walks'),
       navWalksC: navC('walks'),
+      isEvents: page === 'events',
+      goEvents: () => this.go('events'),
+      navEventsC: navC('events'),
       isLots: page === 'lots',
       goLots: () => this.go('lots'),
       navLotsC: navC('lots'),
