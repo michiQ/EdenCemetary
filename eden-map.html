@@ -12,15 +12,15 @@
 :root{--ink:#1B1712;--char:#1C1B19;--gold:#EFC94C;--golddk:#8A6D12;--cream:#F5F4F0;--panel:#FFFFFF;--line:#DDDAD0;--body:#4A4438;--mute:#6E6759;--dline:#3A3833}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:'Instrument Sans',system-ui,sans-serif;background:#0B0A07;color:var(--ink)}
-.sh{background:#050400;border-bottom:1px solid #3F3D36;font-family:'Instrument Sans',sans-serif;position:relative;z-index:1200}
+.sh{background:#182025;border-bottom:1px solid #3F3D36;font-family:'Instrument Sans',sans-serif;position:relative;z-index:1200}
 .sh-in{max-width:1280px;margin:0 auto;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;min-height:88px;gap:14px clamp(12px,3vw,32px);min-width:0}
-.sh-logo{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1;text-decoration:none}
-.sh-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(23px,4vw,30px);letter-spacing:.04em;color:#F6F4EA}
+.sh-logo{flex:0 0 auto;display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.sh-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(23px,4vw,30px);letter-spacing:.04em;color:#F6F4EA;white-space:nowrap}
 .sh-name b{color:#E9AD16;font-weight:600}
 .sh-tag{white-space:nowrap;overflow:visible;text-overflow:clip;font-size:10px;letter-spacing:.18em;color:#9C988C;margin-top:5px;text-transform:uppercase}
 @media(max-width:640px){.sh-tag{white-space:normal;overflow:visible;text-overflow:clip;font-size:9.5px;letter-spacing:.22em;line-height:1.5;max-width:22ch}}
-.sh-nav{display:flex;align-items:center;gap:12px clamp(14px,2.5vw,34px);flex-wrap:wrap}
-.sh-nav a,.sh-mnav a{white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:.06em;color:#CFCCC4;text-decoration:none}
+.sh-nav{flex:1 1 0;min-width:0;justify-content:flex-end;display:flex;align-items:center;gap:12px clamp(10px,1.6vw,20px);flex-wrap:wrap}
+.sh-nav a,.sh-mnav a{white-space:nowrap;font-size:13.5px;font-weight:500;letter-spacing:.035em;color:#CFCCC4;text-decoration:none}
 .sh-nav a:hover,.sh-mnav a:hover,.sh a.on{color:#E9AD16}
 .sh a.sh-cta{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#33301F;background:#E9AD16;padding:12px 22px}
 .sh a.sh-cta:hover{background:#E9AD16;color:#33301F}
